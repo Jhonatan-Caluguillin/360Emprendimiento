@@ -26,6 +26,57 @@ En este módulo el **Asesor 360** trabaja como **agente de marketing senior**: l
 | Campañas publicitarias | Crear publicación: bloque «Promocionar como anuncio» |
 | Marketing y contenidos | Crear publicación y plan de la semana |
 
+## Cómo se usa (recorrido de la demo)
+
+Al entrar al módulo se abre el **Panel de marca**. Desde ahí se llega a las otras dos pantallas.
+
+```
+Panel de marca ──«Hablar con mi agente»──▶ Agente de marketing (chat)
+      │                                              │
+      │                                    «Panel» ◀─┘
+      │
+      └──«+ Crear publicación»──▶ Crear publicación ──▶ Promocionar como anuncio
+             (en Plan de la semana)        │
+                                «Panel» ◀──┘  (lo agregado al plan aparece en el panel)
+```
+
+### 1. Panel de marca
+
+1. Arriba está el **puntaje de la marca** (68/100) y cuánto subió frente al mes anterior.
+2. El recuadro **«Tu agente de marketing dice»** da el diagnóstico del Asesor 360: cuál es la mejor red, cuántas reseñas faltan por responder y a qué competidor alcanzar.
+3. Baja para ver **Tus redes sociales** (seguidores, crecimiento e interacción de Instagram, Facebook y TikTok).
+4. En **Plan de la semana**, toca una publicación para marcarla como hecha o pendiente.
+5. Sigue bajando: **Publicaciones recientes** con su alcance, **Tu competencia** (Coffee Book resaltado frente a dos cafeterías cercanas) y **Reputación digital** con las reseñas.
+
+### 2. Agente de marketing (chat)
+
+1. En el panel, toca **«Hablar con mi agente»**.
+2. Toca una de las preguntas sugeridas de abajo o escribe la tuya. Por ejemplo:
+   - «Dame ideas para publicar» → tres ideas basadas en la mejor publicación.
+   - «¿Cómo estoy frente a la competencia?» → comparación de seguidores, calificación y precio.
+   - «¿Qué hago con mis reseñas?» → cómo responder las reseñas pendientes.
+3. El agente muestra «Analizando tus datos…» y luego responde.
+4. Toca **«Panel»** (arriba a la izquierda) para volver.
+
+### 3. Crear publicación
+
+1. En el panel, junto a **Plan de la semana**, toca **«+ Crear publicación»**.
+2. Elige **dónde** publicar (Instagram, Facebook o TikTok), **qué** producto mostrar y **para qué** (darte a conocer, vender más o fidelizar).
+3. Toca **«Generar con mi agente»**: aparece la vista previa con el texto, los hashtags, el formato y el mejor horario, más el recuadro **«¿Por qué funciona?»**.
+4. **«Otra versión»** muestra una alternativa (hay 3 por objetivo).
+5. **«Agregar al plan»** suma la publicación al plan de la semana. Al volver al panel se ve en la lista.
+
+### 4. Promocionar como anuncio (campaña publicitaria)
+
+Está debajo de la publicación generada, en la misma pantalla.
+
+1. Elige el **presupuesto** ($5, $10 o $20) y la **duración** (3, 7 o 14 días). Las cifras se recalculan al instante: personas alcanzadas, clics, visitas o compras y costo por clic.
+2. Lee la recomendación del agente. Cambia según lo que elijas: por ejemplo, con $5 en 3 días aconseja publicar primero sin pagar, y con $20 en 3 días avisa que es mucho presupuesto para tan poco tiempo.
+3. Toca **«Lanzar campaña»**: el botón se pone verde y confirma la campaña.
+4. Debajo está **«Tu última campaña»**, con los resultados medidos (alcance, clics, ventas y costo por venta) para comparar.
+
+> Todos los datos son de ejemplo (Coffee Book) y las respuestas del agente son simuladas; nada se guarda al cerrar la app.
+
 ## Archivos
 
 ```
