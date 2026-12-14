@@ -45,6 +45,9 @@ function normalizar(texto) {
     .replace(/[̀-ͯ]/g, '');
 }
 
+// Decimal con coma, como se escribe en Ecuador: 4.8 → "4,8".
+const decimal = (n) => String(n).replace('.', ',');
+
 // Formatea dinero con dos decimales: 2.25 → "$2,25".
 const dinero = (n) => `$${n.toFixed(2).replace('.', ',')}`;
 
@@ -63,7 +66,7 @@ const INTENCIONES = [
     palabras: ['idea', 'publicar', 'publicacion', 'contenido', 'post', 'que subo', 'reel', 'video'],
     respuesta: () =>
       `Tu mejor publicación fue "${mejorPublicacion.titulo}" en ${mejorPublicacion.red}: llegó a ` +
-      `${mejorPublicacion.alcance.toLocaleString('es-EC')} personas 📣. Funciona mostrar el proceso detrás del mostrador. ` +
+      `${mejorPublicacion.alcance.toLocaleString('es-EC')} personas 📣. Funcionó porque muestra un momento que el cliente quiere vivir, no solo un producto. ` +
       `Tres ideas para esta semana:\n` +
       `1. Reel de 30 s preparando un ${nombreProducto('p2').toLowerCase()}.\n` +
       `2. "Libro + ${nombreProducto('p3').toLowerCase()}" como plan de tarde en TikTok.\n` +
@@ -73,9 +76,9 @@ const INTENCIONES = [
     clave: 'redes',
     palabras: ['red', 'instagram', 'facebook', 'tiktok', 'seguidor', 'interaccion', 'engagement', 'alcance'],
     respuesta: () =>
-      `${redMasActiva.red} es tu red más viva: ${redMasActiva.interaccion}% de interacción y crece ` +
+      `${redMasActiva.red} es tu red más viva: ${decimal(redMasActiva.interaccion)}% de interacción y crece ` +
       `${redMasActiva.crecimiento}% al mes 🚀. En cambio, ${redMenosActiva.red} solo llega al ` +
-      `${redMenosActiva.interaccion}%. Mi recomendación: pon tu esfuerzo creativo en ${redMasActiva.red} y ` +
+      `${decimal(redMenosActiva.interaccion)}%. Mi recomendación: pon tu esfuerzo creativo en ${redMasActiva.red} y ` +
       `reutiliza ese mismo contenido en ${redMenosActiva.red}, sin crear piezas nuevas para ella.`,
   },
   {
@@ -84,7 +87,7 @@ const INTENCIONES = [
     respuesta: () =>
       `${rivalMasGrande.nombre} tiene más seguidores (${rivalMasGrande.seguidores.toLocaleString('es-EC')} vs ` +
       `${nosotros.seguidores.toLocaleString('es-EC')}) porque publica ${rivalMasGrande.publicacionesSemana} veces por semana. ` +
-      `Pero tú tienes mejor calificación (${nosotros.calificacion}⭐) y un café más barato ` +
+      `Pero tú tienes mejor calificación (${decimal(nosotros.calificacion)}⭐) y un café más barato ` +
       `(${dinero(nosotros.precioCafe)} vs ${dinero(rivalMasGrande.precioCafe)}). ` +
       'Úsalo en tus mensajes: "el café mejor calificado del sector a mejor precio".',
   },
@@ -92,7 +95,7 @@ const INTENCIONES = [
     clave: 'resenas',
     palabras: ['resena', 'opinion', 'comentario', 'reputacion', 'estrella', 'google', 'queja'],
     respuesta: () =>
-      `Tienes ${reputacion.calificacion}⭐ con ${reputacion.totalResenas} reseñas, muy bien 👏. Pero hay ` +
+      `Tienes ${decimal(reputacion.calificacion)}⭐ con ${reputacion.totalResenas} reseñas, muy bien 👏. Pero hay ` +
       `${reputacion.sinResponder} sin responder. Contestarlas en menos de 48 h muestra que te importa el cliente. ` +
       'Para las negativas: agradece, reconoce el problema y cuenta qué cambiaste (por ejemplo, más personal el fin de semana).',
   },
@@ -161,6 +164,6 @@ export const SUGERENCIAS = [
 
 // Diagnóstico corto que el asesor muestra en el panel de Posicionamiento.
 export const DIAGNOSTICO_PANEL =
-  `${redMasActiva.red} es tu mejor canal (${redMasActiva.interaccion}% de interacción). ` +
+  `${redMasActiva.red} es tu mejor canal (${decimal(redMasActiva.interaccion)}% de interacción). ` +
   `Responde las ${reputacion.sinResponder} reseñas pendientes y publica más veces que ` +
   `${rivalMasGrande.nombre} para alcanzarlo en seguidores.`;
