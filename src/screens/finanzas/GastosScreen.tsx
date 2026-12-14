@@ -13,6 +13,12 @@ type Props = {
   actualizar: (v: Gasto[]) => void;
   volver: () => void;
   nuevo: boolean;
+  edicion: Gasto | null;
+  editar: (gasto: Gasto) => void;
+  registrar: () => void;
+  cancelar: () => void;
+  alGuardar: () => void;
+  marcarEdicion: (valor: boolean) => void;
 };
 function vacio(): Gasto {
   return {
@@ -28,47 +34,28 @@ export default function GastosScreen({
   actualizar,
   volver,
   nuevo,
+  edicion,
+  editar,
+  registrar,
+  cancelar,
+  alGuardar,
+  marcarEdicion,
 }: Props) {
-  const [form, cambiar] = useState<Gasto | null>(nuevo ? vacio() : null);
-  const [importe, escribir] = useState('');
   const [aviso, informar] = useState('');
   const [filtro, filtrar] = useState('Todas');
   const [texto, buscar] = useState('');
   const [borrar, preguntar] = useState('');
-  const guardando = useRef(false);
-  function abrir(g: Gasto | null) {
-    guardando.current = false;
-    cambiar(g);
-    escribir(g?.monto ? String(g.monto) : '');
-    informar('');
-    preguntar('');
-  }
-  function guardar() {
-    if (!form || guardando.current) return;
-    const monto = numero(importe);
-    if (!form.descripcion.trim()) return informar('Escribe qué compraste.');
-    if (!(monto > 0))
-      return informar('Usa un monto mayor que cero, por ejemplo 12,50.');
-    if (!/^2026-12-(0[1-9]|[12][0-9]|3[01])$/.test(form.fecha))
-      return informar(
-        'Usa una fecha de diciembre de 2026, por ejemplo 2026-12-14.',
-      );
-    guardando.current = true;
-    const dato = {
-      ...form,
-      monto,
-      descripcion: form.descripcion.trim(),
-      id: form.id || String(Date.now()),
-    };
+  function guardar(dato: Gasto) {
     actualizar(
-      form.id
+      edicion
         ? lista.map((g) => (g.id === dato.id ? dato : g))
         : [dato, ...lista],
     );
-    cambiar(null);
+    preguntar('');
     filtrar('Todas');
     buscar('');
-    informar('Gasto guardado. El resumen ya está actualizado.');
+    informar(`Gasto guardado por ${usd(dato.monto)}. Resumen actualizado.`);
+    alGuardar();
   }
   const visibles = lista.filter(
     (g) =>
@@ -80,52 +67,20 @@ export default function GastosScreen({
       {aviso}
     </AppText>
   ) : null;
-  if (form)
+  if (nuevo || edicion)
     return (
-      <Pagina
-        key="form"
-        titulo={form.id ? 'Editar gasto' : 'Registrar gasto'}
-        volver={() =>
-          nuevo && guardando.current === false && !form.id
-            ? volver()
-            : abrir(null)
-        }
-      >
-        <Surface>
-          <FormField
-            label="Descripción"
-            placeholder="Ej. Harina"
-            maxLength={80}
-            value={form.descripcion}
-            onChangeText={(descripcion) => cambiar({ ...form, descripcion })}
-          />
-          <FormField
-            label="Monto en dólares"
-            placeholder="12,50"
-            keyboardType="decimal-pad"
-            value={importe}
-            onChangeText={escribir}
-          />
-          <FormField
-            label="Fecha (AAAA-MM-DD)"
-            value={form.fecha}
-            onChangeText={(fecha) => cambiar({ ...form, fecha })}
-          />
-          <AppText variant="subtitle">Categoría</AppText>
-          <Opciones
-            datos={categorias}
-            valor={form.categoria}
-            cambiar={(categoria) => cambiar({ ...form, categoria })}
-          />
-          {mensaje}
-          <Button label="Guardar gasto" onPress={guardar} />
-        </Surface>
-      </Pagina>
+      <FormularioGasto
+        key={edicion?.id ?? 'nuevo'}
+        inicial={edicion ?? vacio()}
+        cancelar={cancelar}
+        marcarEdicion={marcarEdicion}
+        guardar={guardar}
+      />
     );
   return (
     <Pagina key="lista" titulo="Mis gastos" volver={volver}>
       {mensaje}
-      <Button label="Registrar gasto" onPress={() => abrir(vacio())} />
+      <Button label="Registrar gasto" onPress={registrar} />
       <FormField
         label="Buscar por descripción"
         value={texto}
@@ -172,7 +127,11 @@ export default function GastosScreen({
               <Button
                 label="Editar"
                 variant="secondary"
-                onPress={() => abrir(g)}
+                onPress={() => {
+                  preguntar('');
+                  informar('');
+                  editar(g);
+                }}
               />
               <Button
                 label="Eliminar"
@@ -183,6 +142,89 @@ export default function GastosScreen({
           )}
         </Surface>
       ))}
+    </Pagina>
+  );
+}
+
+function FormularioGasto({
+  inicial,
+  cancelar,
+  marcarEdicion,
+  guardar,
+}: Pick<Props, 'cancelar' | 'marcarEdicion'> & {
+  inicial: Gasto;
+  guardar: (dato: Gasto) => void;
+}) {
+  const [form, cambiar] = useState(inicial);
+  const [importe, escribir] = useState(inicial.id ? String(inicial.monto) : '');
+  const [error, informar] = useState('');
+  const guardando = useRef(false);
+
+  function modificar(datos: Partial<Gasto>) {
+    marcarEdicion(true);
+    informar('');
+    cambiar({ ...form, ...datos });
+  }
+
+  function enviar() {
+    if (guardando.current) return;
+    const monto = numero(importe);
+    if (!form.descripcion.trim()) return informar('Escribe en qué gastaste.');
+    if (!(monto > 0))
+      return informar('Usa un monto mayor que cero con hasta dos decimales. Ej. 12,50.');
+    if (!/^2026-12-(0[1-9]|[12][0-9]|3[01])$/.test(form.fecha))
+      return informar('Usa una fecha de diciembre de 2026. Ej. 2026-12-14.');
+
+    guardando.current = true;
+    guardar({
+      ...form,
+      monto,
+      descripcion: form.descripcion.trim(),
+      id: form.id || String(Date.now()),
+    });
+  }
+
+  return (
+    <Pagina titulo={form.id ? 'Editar gasto' : 'Registrar gasto'} volver={cancelar}>
+      <Surface>
+        <FormField
+          label="¿En qué gastaste?"
+          placeholder="Ej. Compra de harina"
+          maxLength={80}
+          value={form.descripcion}
+          onChangeText={(descripcion) => modificar({ descripcion })}
+        />
+        <FormField
+          label="Monto en dólares"
+          placeholder="12,50"
+          keyboardType="decimal-pad"
+          value={importe}
+          onChangeText={(valor) => {
+            marcarEdicion(true);
+            informar('');
+            escribir(valor);
+          }}
+        />
+        <FormField
+          label="Fecha (AAAA-MM-DD)"
+          helperText="Diciembre de 2026. Ej. 2026-12-14"
+          value={form.fecha}
+          onChangeText={(fecha) => modificar({ fecha })}
+        />
+        <AppText variant="subtitle">Categoría</AppText>
+        <Opciones
+          datos={categorias}
+          valor={form.categoria}
+          cambiar={(categoria) => modificar({ categoria })}
+        />
+        {error ? (
+          <AppText accessibilityLiveRegion="polite" style={s.title}>
+            {error}
+          </AppText>
+        ) : null}
+        <Button label="Guardar gasto" onPress={enviar} />
+        <Button label="Cancelar" variant="secondary" onPress={cancelar} />
+      </Surface>
     </Pagina>
   );
 }

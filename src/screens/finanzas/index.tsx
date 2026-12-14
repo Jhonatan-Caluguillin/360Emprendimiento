@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, View } from 'react-native';
+import { AppText, Button, Surface } from '@/components/atoms';
 import { BottomNavigation } from '@/components/organisms/BottomNavigation';
 import { colors } from '@/theme';
-import { gastosIniciales } from './datosFinancieros';
+import { gastosIniciales, type Gasto } from './datosFinancieros';
 import Panel, { type Destino } from './PanelFinancieroScreen';
 import Gastos from './GastosScreen';
 import Reportes from './ReportesScreen';
@@ -14,15 +15,39 @@ export default function Finanzas({
   demo?: boolean;
   onBack?: () => void;
 }) {
-  const [ruta, ir] = useState<Destino>('inicio');
+  const [ruta, navegar] = useState<Destino>('inicio');
+  const [origen, recordar] = useState<Destino>('inicio');
+  const [pendiente, confirmar] = useState<Destino | null>(null);
+  const [edicion, editar] = useState<Gasto | null>(null);
+  const [hayCambios, marcarEdicion] = useState(false);
   const [lista, actualizar] = useState(gastosIniciales);
+  function ir(destino: Destino) {
+    if (destino === ruta && !edicion) return;
+    if (hayCambios) {
+      Keyboard.dismiss();
+      confirmar(destino);
+      return;
+    }
+    cerrarFormulario(destino);
+  }
+  function cerrarFormulario(destino: Destino) {
+    editar(null);
+    marcarEdicion(false);
+    confirmar(null);
+    if (destino === 'nuevo') recordar(ruta);
+    navegar(destino);
+  }
   const volver = () => ir('inicio');
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View
         style={{ flex: 1, width: '100%', alignSelf: 'center', maxWidth: 460 }}
       >
-        <View key={ruta} style={{ flex: 1, minHeight: 0 }}>
+        <KeyboardAvoidingView
+          behavior="padding"
+          enabled={ruta === 'nuevo' || !!edicion}
+          style={{ flex: 1, minHeight: 0 }}
+        >
           {ruta === 'inicio' ? (
             <Panel gastos={lista} ir={ir} onBack={onBack} />
           ) : ruta === 'reportes' ? (
@@ -35,9 +60,28 @@ export default function Finanzas({
               actualizar={actualizar}
               volver={volver}
               nuevo={ruta === 'nuevo'}
+              registrar={() => ir('nuevo')}
+              edicion={edicion}
+              editar={editar}
+              cancelar={() => cerrarFormulario(edicion ? 'gastos' : origen)}
+              alGuardar={() => cerrarFormulario('gastos')}
+              marcarEdicion={marcarEdicion}
             />
           )}
-        </View>
+          {pendiente && (
+            <Surface>
+              <AppText accessibilityLiveRegion="polite">
+                ¿Descartar los cambios sin guardar?
+              </AppText>
+              <Button label="Seguir editando" onPress={() => confirmar(null)} />
+              <Button
+                label="Descartar"
+                variant="danger"
+                onPress={() => cerrarFormulario(pendiente)}
+              />
+            </Surface>
+          )}
+        </KeyboardAvoidingView>
         {demo && (
           <BottomNavigation
             activeId={ruta}
