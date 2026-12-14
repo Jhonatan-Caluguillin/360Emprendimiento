@@ -1,98 +1,56 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { AppText } from '@/components/atoms';
+import { AdvisorNote, KpiCard } from '@/components/molecules';
+import { ModuleMenu } from '@/components/organisms';
+import { ScreenContainer } from '@/components/templates';
+import { negocio, resumen } from '@/data/mockData';
+import { colors } from '@/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+// $48250 -> "$48.250" (formato de miles que usa el diseño)
+const dinero = (n: number) => `$${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+
+export default function Inicio() {
+  const router = useRouter();
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <ScreenContainer>
+      <AppText variant="caption" tone="muted">Bienvenido</AppText>
+      <AppText variant="title" tone="brand">{negocio.nombre}</AppText>
+
+      <KpiCard
+        label={`Ganancia de ${resumen.mes.toLowerCase()}`}
+        value={dinero(resumen.ganancia)}
+        detail={`Ingresos ${dinero(resumen.ingresos)} · Gastos ${dinero(resumen.gastos)}`}
+        trend={`${resumen.variacionVsMesAnterior}% más que el mes anterior`}
+        trendTone="success"
+        accent={colors.success}
+      />
+
+      <ModuleMenu
+        layout="grid"
+        title="Tu negocio"
+        items={[
+          {
+            id: 'ventas',
+            title: 'Ventas',
+            description: 'Gestiona, analiza y aumenta tus ventas',
+            icon: { ios: 'chart.line.uptrend.xyaxis', android: 'trending_up' },
+            accent: colors.ventas,
+            onPress: () => router.push('/ventas'),
+          },
+          {
+            id: 'posicionamiento',
+            title: 'Posicionamiento',
+            description: 'Date a conocer y publica mejor',
+            icon: { ios: 'megaphone', android: 'campaign' },
+            accent: colors.posicionamiento,
+            onPress: () => router.push('/posicionamiento'),
+          },
+        ]}
+      />
+
+      <AdvisorNote message="Aquí aparecerán los consejos y alertas del Asesor 360." />
+    </ScreenContainer>
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
