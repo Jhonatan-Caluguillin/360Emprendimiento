@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { posicionamiento } from '../../data/mockData';
 
 import AsesorMarketingScreen from './AsesorMarketingScreen';
+import CrearPublicacionScreen from './CrearPublicacionScreen';
 import PanelPosicionamientoScreen from './PanelPosicionamientoScreen';
 
 /**
@@ -21,6 +22,7 @@ import PanelPosicionamientoScreen from './PanelPosicionamientoScreen';
  */
 export default function PosicionamientoModulo({ alVolver }) {
   // 'panel' = Panel de marca · 'asesor' = chat con el agente de marketing
+  // 'crear' = crear publicación con el agente
   const [vista, setVista] = useState('panel');
 
   // Plan de publicaciones de la semana. Vive aquí (y no dentro del panel) para que
@@ -33,6 +35,15 @@ export default function PosicionamientoModulo({ alVolver }) {
     setPlan((anterior) => anterior.map((p) => (p.id === id ? { ...p, hecho: !p.hecho } : p)));
   }
 
+  // Agrega al final del plan una publicación creada en la pantalla Crear publicación.
+  function agregarAlPlan(item) {
+    setPlan((anterior) => [...anterior, item]);
+  }
+
+  if (vista === 'crear') {
+    return <CrearPublicacionScreen alVolver={() => setVista('panel')} alAgregarAlPlan={agregarAlPlan} />;
+  }
+
   if (vista === 'asesor') {
     return <AsesorMarketingScreen alVolver={() => setVista('panel')} />;
   }
@@ -40,6 +51,7 @@ export default function PosicionamientoModulo({ alVolver }) {
   return (
     <PanelPosicionamientoScreen
       alAbrirAsesor={() => setVista('asesor')}
+      alCrearPublicacion={() => setVista('crear')}
       plan={plan}
       alAlternarHecho={alternarHecho}
       alVolver={alVolver}
@@ -48,4 +60,4 @@ export default function PosicionamientoModulo({ alVolver }) {
 }
 
 // También se exportan por separado por si el integrador prefiere una ruta por pantalla.
-export { AsesorMarketingScreen, PanelPosicionamientoScreen };
+export { AsesorMarketingScreen, CrearPublicacionScreen, PanelPosicionamientoScreen };

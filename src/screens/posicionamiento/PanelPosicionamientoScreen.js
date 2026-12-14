@@ -43,11 +43,12 @@ const ICONOS_RED = {
 /**
  * @param {object} props
  * @param {() => void} props.alAbrirAsesor abre la pantalla de chat con el agente de marketing
+ * @param {() => void} props.alCrearPublicacion abre la pantalla Crear publicación
  * @param {object[]} props.plan publicaciones del plan de la semana (estado en index.js)
  * @param {(id: string) => void} props.alAlternarHecho marca o desmarca una publicación como hecha
  * @param {() => void} [props.alVolver] opcional: vuelve a la pantalla anterior (lo conecta el integrador)
  */
-export default function PanelPosicionamientoScreen({ alAbrirAsesor, plan, alAlternarHecho, alVolver }) {
+export default function PanelPosicionamientoScreen({ alAbrirAsesor, alCrearPublicacion, plan, alAlternarHecho, alVolver }) {
   // Espacios seguros del teléfono (muesca arriba y barra de gestos abajo).
   const insets = useSafeAreaInsets();
 
@@ -124,6 +125,8 @@ export default function PanelPosicionamientoScreen({ alAbrirAsesor, plan, alAlte
         <TituloSeccion
           titulo="Plan de la semana"
           apoyo={`${hechas} de ${plan.length} publicaciones hechas`}
+          accion="+ Crear publicación"
+          alPresionarAccion={alCrearPublicacion}
         />
         <Tarjeta>
           {plan.map((item) => (
