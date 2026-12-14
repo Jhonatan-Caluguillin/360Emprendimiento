@@ -12,7 +12,7 @@ import AsistenciaHorariosScreen from './AsistenciaHorariosScreen';
 import CapacitacionScreen from './CapacitacionScreen';
 import ColaboradoresScreen from './ColaboradoresScreen';
 import NominaScreen from './NominaScreen';
-import TareasDesempenoScreen from './TareasDesempenoScreen';
+import TareasDesempenoScreen from './TareasScreen';
 
 const HERRAMIENTAS = [
   {
