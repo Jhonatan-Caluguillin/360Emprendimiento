@@ -33,12 +33,14 @@ En este módulo el emprendedor gestiona a su equipo de **Coffee Book** en un sol
 
 Al entrar al módulo se abre el **Hub de Recursos Humanos** (`RrhhNavigator.js`). Desde ahí se navega a cada una de las 5 pantallas.
 
+```text
 Hub de Recursos Humanos (RrhhNavigator.js)
-├── 1. Colaboradores ──────────▶ ColaboradoresScreen.js ──▶ «< Recursos Humanos»
-├── 2. Asistencia y horarios ──▶ AsistenciaHorariosScreen.js ──▶ «< Recursos Humanos»
-├── 3. Nómina ─────────────────▶ NominaScreen.js ──▶ «< Recursos Humanos»
-├── 4. Tareas y desempeño ─────▶ TareasDesempenoScreen.js ──▶ «< Recursos Humanos»
-└── 5. Capacitación ───────────▶ CapacitacionScreen.js ──▶ «< Recursos Humanos»
+ ├── 1. Colaboradores ──────────> ColaboradoresScreen.js ──────> "< Recursos Humanos"
+ ├── 2. Asistencia y horarios ──> AsistenciaHorariosScreen.js ─> "< Recursos Humanos"
+ ├── 3. Nómina ─────────────────> NominaScreen.js ─────────────> "< Recursos Humanos"
+ ├── 4. Tareas y desempeño ─────> TareasDesempenoScreen.js ────> "< Recursos Humanos"
+ └── 5. Capacitación ───────────> CapacitacionScreen.js ───────> "< Recursos Humanos"
+```
 
 
 ### 1. Hub de Recursos Humanos
@@ -78,6 +80,7 @@ Hub de Recursos Humanos (RrhhNavigator.js)
 
 ## Archivos
 
+```text
 src/screens/rrhh/
 ├── index.js                     # Exporta el navegador y las 5 pantallas del área
 ├── RrhhNavigator.js             # Hub principal y navegación entre las 5 herramientas
@@ -87,6 +90,7 @@ src/screens/rrhh/
 ├── TareasDesempenoScreen.js     # Pantalla 4: checklist de tareas e indicadores de desempeño
 ├── CapacitacionScreen.js        # Pantalla 5: cursos, progreso y alertas del Asesor 360
 └── README.md
+```
 
 
 ## Línea gráfica y datos compartidos
