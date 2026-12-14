@@ -99,6 +99,25 @@ export const posicionamiento = {
     { id: 'plan3', dia: 'Vie', red: 'Instagram', idea: 'Historia con encuesta: ¿qué sabor nuevo quieres?', productoId: null, hecho: false },
     { id: 'plan4', dia: 'Sáb', red: 'Facebook', idea: 'Promo de fin de semana: café + sánduche', productoId: 'p4', hecho: false },
   ],
+
+  // ---- Datos para la pantalla "Crear publicación con el agente" ----
+
+  // Objetivos que el emprendedor puede elegir para su publicación.
+  objetivos: [
+    { id: 'conocer', nombre: 'Darme a conocer', descripcion: 'Llegar a gente que aún no te sigue' },
+    { id: 'vender', nombre: 'Vender más', descripcion: 'Que el cliente venga a comprar hoy' },
+    { id: 'fidelizar', nombre: 'Fidelizar', descripcion: 'Que tus clientes vuelvan' },
+  ],
+
+  // Formato y mejor horario por red según el historial de Coffee Book.
+  recomendacionesPorRed: {
+    Instagram: { formato: 'Reel de 15 a 30 s', horario: 'Martes o jueves, 11:30' },
+    Facebook: { formato: 'Foto con texto corto', horario: 'Sábado, 9:00' },
+    TikTok: { formato: 'Video vertical con música en tendencia', horario: 'Viernes, 18:00' },
+  },
+
+  // Hashtags base de la marca y por ciudad; el agente agrega los del producto.
+  hashtagsMarca: ['#CoffeeBook', '#CafeYLibros', '#QuitoCafe'],
 };
 
 export const rrhh = {
