@@ -12,7 +12,7 @@ import AsistenciaHorariosScreen from './AsistenciaHorariosScreen';
 import CapacitacionScreen from './CapacitacionScreen';
 import ColaboradoresScreen from './ColaboradoresScreen';
 import NominaScreen from './NominaScreen';
-import TareasDesempenoScreen from './TareasScreen';
+import TareasScreen from './TareasScreen';
 
 const HERRAMIENTAS = [
   {
@@ -67,7 +67,7 @@ export default function RrhhNavigator({ onBackToInicio }) {
     return <NominaScreen onBack={volverAlHub} />;
   }
   if (pantallaActiva === 'tareas') {
-    return <TareasDesempenoScreen onBack={volverAlHub} />;
+    return <TareasScreen onBack={volverAlHub} />;
   }
   if (pantallaActiva === 'capacitacion') {
     return <CapacitacionScreen onBack={volverAlHub} />;
@@ -81,7 +81,11 @@ export default function RrhhNavigator({ onBackToInicio }) {
     >
       <View style={styles.hero}>
         {onBackToInicio ? (
-          <TouchableOpacity style={styles.backPill} onPress={onBackToInicio}>
+          <TouchableOpacity
+            style={styles.backPill}
+            onPress={onBackToInicio}
+            activeOpacity={0.8}
+          >
             <Text style={styles.backPillText}>{'< Inicio'}</Text>
           </TouchableOpacity>
         ) : null}
@@ -157,18 +161,22 @@ const styles = StyleSheet.create({
   hero: {
     backgroundColor: colors.rrhh,
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.lg,
+    paddingTop: spacing.xl + 24,
     paddingBottom: spacing.lg,
     borderBottomLeftRadius: radius.lg,
     borderBottomRightRadius: radius.lg,
+    position: 'relative',
+    zIndex: 10,
   },
   backPill: {
     alignSelf: 'flex-start',
     backgroundColor: 'rgba(255,255,255,0.2)',
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs + 2,
+    paddingVertical: spacing.xs + 4,
     borderRadius: 999,
     marginBottom: spacing.md,
+    zIndex: 20,
+    elevation: 20,
   },
   backPillText: {
     color: colors.card,
