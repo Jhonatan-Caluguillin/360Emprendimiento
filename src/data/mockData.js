@@ -337,8 +337,10 @@ export const asesor = {
       prioridad: 'alta',
       area: 'Stock',
       titulo: 'Brownie con stock bajo',
-      mensaje: 'Quedan 18 unidades y el mínimo recomendado es 25.',
-      recomendacion: 'Produce o compra al menos 7 unidades.',
+      mensaje:
+        'Quedan 18 unidades y el mínimo recomendado es 25.',
+      recomendacion:
+        'Produce o compra al menos 7 unidades.',
       productoId: 'p3',
     },
     {
@@ -346,7 +348,8 @@ export const asesor = {
       prioridad: 'media',
       area: 'Posicionamiento',
       titulo: 'Reseñas pendientes',
-      mensaje: 'Existen 7 reseñas de clientes sin responder.',
+      mensaje:
+        'Existen 7 reseñas de clientes sin responder.',
       recomendacion:
         'Responde primero las reseñas de menor calificación.',
     },
@@ -357,7 +360,8 @@ export const asesor = {
       id: 'oportunidad-tiktok',
       area: 'Posicionamiento',
       titulo: 'Aprovecha el crecimiento de TikTok',
-      mensaje: 'TikTok creció 21% frente al mes anterior.',
+      mensaje:
+        'TikTok creció 21% frente al mes anterior.',
       recomendacion:
         'Publica un video corto mostrando la preparación del cappuccino.',
       productoId: 'p2',
@@ -366,7 +370,8 @@ export const asesor = {
       id: 'oportunidad-ganancia',
       area: 'Finanzas',
       titulo: 'Protege parte de la ganancia',
-      mensaje: 'Coffee Book obtuvo una ganancia de $16.470.',
+      mensaje:
+        'Coffee Book obtuvo una ganancia de $16.470.',
       recomendacion:
         'Separa una parte de la ganancia como fondo de emergencia.',
     },
@@ -375,27 +380,38 @@ export const asesor = {
   planSemanal: [
     {
       id: 'plan-reponer',
-      titulo: 'Reponer brownies',
-      detalle: 'El stock está por debajo del mínimo recomendado.',
+      titulo: 'Reponer productos con stock bajo',
+      detalle:
+        'Revisa cuánto debes comprar o producir para alcanzar el mínimo recomendado.',
       completada: false,
     },
     {
       id: 'plan-resenas',
       titulo: 'Responder las reseñas pendientes',
-      detalle: 'Responder a los clientes mejora la reputación del negocio.',
+      detalle:
+        'Responder a los clientes mejora la reputación del negocio.',
       completada: false,
     },
     {
       id: 'plan-tiktok',
       titulo: 'Publicar un video en TikTok',
-      detalle: 'TikTok es la red social con mayor crecimiento.',
+      detalle:
+        'TikTok es la red social con mayor crecimiento.',
+      completada: false,
+    },
+    {
+      id: 'plan-rentabilidad',
+      titulo: 'Revisar la ganancia por producto',
+      detalle:
+        'Compara el precio y el costo para identificar los productos más convenientes.',
       completada: false,
     },
   ],
 
   preguntasSugeridas: [
     '¿Cómo está mi negocio?',
-    '¿Qué debo resolver primero?',
+    '¿Qué debo comprar esta semana?',
+    '¿Cómo puedo mejorar las ganancias sin subir los precios?',
     '¿Qué producto debo promocionar?',
     '¿Cómo están mis finanzas?',
     'Dame mi plan de esta semana',

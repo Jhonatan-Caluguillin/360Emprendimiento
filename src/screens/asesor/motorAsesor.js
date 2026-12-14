@@ -9,7 +9,7 @@ import {
 
 /**
  * Convierte el texto a minúsculas y elimina los acentos.
- * Así, "cómo", "como", "qué" y "que" se reconocen de la misma manera.
+ * Así "cómo" y "como" pueden reconocerse de la misma manera.
  */
 function normalizarTexto(texto) {
   return texto
@@ -20,21 +20,22 @@ function normalizarTexto(texto) {
 }
 
 /**
- * Presenta un número con el formato utilizado en Ecuador.
+ * Muestra números con el formato utilizado en Ecuador.
  */
 function formatearNumero(valor) {
   return Number(valor).toLocaleString('es-EC');
 }
 
 /**
- * Presenta un valor como dinero.
+ * Muestra un número como dinero.
  */
 function formatearDinero(valor) {
   return `$${formatearNumero(valor)}`;
 }
 
 /**
- * Calcula qué porcentaje de los ingresos corresponde a la ganancia.
+ * Calcula qué porcentaje de los ingresos corresponde
+ * a la ganancia.
  */
 function obtenerMargenGanancia() {
   if (!resumen.ingresos) {
@@ -47,7 +48,8 @@ function obtenerMargenGanancia() {
 }
 
 /**
- * Devuelve todos los productos que están por debajo de su stock mínimo.
+ * Obtiene los productos que se encuentran por debajo
+ * de su stock mínimo.
  */
 function obtenerProductosConStockBajo() {
   return productos.filter(
@@ -56,7 +58,24 @@ function obtenerProductosConStockBajo() {
 }
 
 /**
- * Busca la red social con mayor crecimiento.
+ * Obtiene el producto con mayor diferencia entre
+ * su precio de venta y su costo.
+ */
+function obtenerProductoConMayorGanancia() {
+  if (!productos.length) {
+    return null;
+  }
+
+  return [...productos].sort(
+    (primero, segundo) =>
+      segundo.precio -
+      segundo.costo -
+      (primero.precio - primero.costo),
+  )[0];
+}
+
+/**
+ * Obtiene la red social con mayor crecimiento.
  */
 function obtenerRedConMayorCrecimiento() {
   if (!posicionamiento.redes?.length) {
@@ -70,7 +89,7 @@ function obtenerRedConMayorCrecimiento() {
 }
 
 /**
- * Calcula el total aproximado de los sueldos registrados.
+ * Calcula la suma aproximada de los sueldos registrados.
  */
 function obtenerTotalSueldos() {
   return empleados.reduce(
@@ -80,8 +99,8 @@ function obtenerTotalSueldos() {
 }
 
 /**
- * Genera una respuesta simulada utilizando los datos compartidos
- * de Coffee Book.
+ * Genera una respuesta simulada utilizando los datos
+ * compartidos de Coffee Book.
  */
 export function responderPregunta(pregunta) {
   const texto = normalizarTexto(pregunta);
@@ -109,7 +128,7 @@ export function responderPregunta(pregunta) {
   }
 
   /*
-   * Prioridad principal.
+   * Problema que debe resolverse primero.
    */
   if (
     texto.includes('primero') ||
@@ -124,17 +143,21 @@ export function responderPregunta(pregunta) {
   }
 
   /*
-   * Inventario y stock.
-   * Esta regla está antes del resumen general para que
-   * "¿Cómo está mi inventario?" no se confunda con
-   * "¿Cómo está mi negocio?".
+   * Inventario, ingredientes y compras.
+   *
+   * Esta regla también responde la consulta sugerida
+   * durante la entrevista con el emprendedor:
+   * "¿Qué debo comprar esta semana?".
    */
   if (
     texto.includes('stock') ||
     texto.includes('inventario') ||
     texto.includes('existencia') ||
     texto.includes('producto bajo') ||
-    texto.includes('reponer')
+    texto.includes('reponer') ||
+    texto.includes('comprar') ||
+    texto.includes('ingrediente') ||
+    texto.includes('materia prima')
   ) {
     if (productosConStockBajo.length === 0) {
       return 'Actualmente no existen productos por debajo del stock mínimo.';
@@ -149,14 +172,20 @@ export function responderPregunta(pregunta) {
       })
       .join('. ');
 
-    return `Encontré ${productosConStockBajo.length} producto por debajo del nivel recomendado. ${detalles}.`;
+    const palabraProducto =
+      productosConStockBajo.length === 1
+        ? 'producto'
+        : 'productos';
+
+    return `Encontré ${productosConStockBajo.length} ${palabraProducto} por debajo del nivel recomendado. ${detalles}.`;
   }
 
   /*
    * Ventas.
-   * Actualmente el proyecto solo tiene el resumen mensual.
-   * Cuando el área de Ventas agregue movimientos diarios,
-   * esta respuesta podrá mostrar las ventas del día.
+   *
+   * El proyecto todavía no cuenta con movimientos diarios
+   * integrados. Por eso la respuesta explica qué datos están
+   * disponibles actualmente.
    */
   if (
     texto.includes('venta') ||
@@ -184,6 +213,36 @@ export function responderPregunta(pregunta) {
   }
 
   /*
+   * Rentabilidad y mejora de ganancias.
+   *
+   * Esta función fue reforzada después de la entrevista
+   * con el propietario del restaurante.
+   */
+  if (
+    (texto.includes('mejorar') &&
+      texto.includes('ganancia')) ||
+    texto.includes('sin subir los precios') ||
+    texto.includes('sin aumentar los precios') ||
+    texto.includes('ganancia por producto') ||
+    texto.includes('margen por producto')
+  ) {
+    const productoConMayorGanancia =
+      obtenerProductoConMayorGanancia();
+
+    if (!productoConMayorGanancia) {
+      return 'Todavía no tengo suficientes datos para comparar la ganancia de los productos.';
+    }
+
+    const gananciaUnitaria =
+      productoConMayorGanancia.precio -
+      productoConMayorGanancia.costo;
+
+    return `Para mejorar las ganancias sin subir todos los precios, revisa el desperdicio de ingredientes, compara proveedores y promociona los productos con mejor margen. En los datos actuales, ${productoConMayorGanancia.nombre} deja aproximadamente ${formatearDinero(
+      gananciaUnitaria,
+    )} antes de otros gastos por cada unidad vendida. Cuando el módulo de Ventas comparta los movimientos diarios, podré comparar este margen con la cantidad realmente vendida.`;
+  }
+
+  /*
    * Finanzas.
    */
   if (
@@ -193,7 +252,8 @@ export function responderPregunta(pregunta) {
     texto.includes('ingreso') ||
     texto.includes('gasto') ||
     texto.includes('rentable') ||
-    texto.includes('perdida')
+    texto.includes('perdida') ||
+    texto.includes('precio')
   ) {
     return `En ${resumen.mes}, ${negocio.nombre} registró ingresos de ${formatearDinero(
       resumen.ingresos,
@@ -201,32 +261,14 @@ export function responderPregunta(pregunta) {
       resumen.gastos,
     )} y una ganancia de ${formatearDinero(
       resumen.ganancia,
-    )}. La ganancia representa aproximadamente el ${margen}% de los ingresos. Mi consejo es separar una parte como fondo de emergencia.`;
+    )}. La ganancia representa aproximadamente el ${margen}% de los ingresos. Mi consejo es separar una parte como fondo de emergencia y revisar los productos con menor margen antes de aumentar todos los precios.`;
   }
 
   /*
-   * Posicionamiento, redes y promoción.
-   */
-  if (
-    texto.includes('promocionar') ||
-    texto.includes('publicar') ||
-    texto.includes('marketing') ||
-    texto.includes('red social') ||
-    texto.includes('instagram') ||
-    texto.includes('tiktok') ||
-    texto.includes('facebook')
-  ) {
-    const mejorRed = obtenerRedConMayorCrecimiento();
-
-    if (!mejorRed) {
-      return 'Todavía no tengo suficientes datos de redes sociales para generar una recomendación.';
-    }
-
-    return `${mejorRed.red} es la red con mayor crecimiento de ${negocio.nombre}: aumentó ${mejorRed.crecimiento}% frente al mes anterior y tiene una interacción de ${mejorRed.interaccion}%. Te recomiendo publicar un video corto mostrando la preparación del cappuccino y agregar una invitación para visitar el local.`;
-  }
-
-  /*
-   * Producto para promocionar.
+   * Producto recomendado para promoción.
+   *
+   * Esta regla se evalúa antes de la recomendación general
+   * de redes sociales.
    */
   if (
     texto.includes('que producto') ||
@@ -246,6 +288,27 @@ export function responderPregunta(pregunta) {
     }
 
     return `Te recomiendo promocionar ${producto.nombre}. La mejor oportunidad es crear contenido para TikTok, porque es la red social con mayor crecimiento del negocio.`;
+  }
+
+  /*
+   * Posicionamiento, redes sociales y marketing.
+   */
+  if (
+    texto.includes('promocionar') ||
+    texto.includes('publicar') ||
+    texto.includes('marketing') ||
+    texto.includes('red social') ||
+    texto.includes('instagram') ||
+    texto.includes('tiktok') ||
+    texto.includes('facebook')
+  ) {
+    const mejorRed = obtenerRedConMayorCrecimiento();
+
+    if (!mejorRed) {
+      return 'Todavía no tengo suficientes datos de redes sociales para generar una recomendación.';
+    }
+
+    return `${mejorRed.red} es la red con mayor crecimiento de ${negocio.nombre}: aumentó ${mejorRed.crecimiento}% frente al mes anterior y tiene una interacción de ${mejorRed.interaccion}%. Te recomiendo publicar un video corto mostrando la preparación de un producto y agregar una invitación para visitar el local.`;
   }
 
   /*
@@ -276,7 +339,7 @@ export function responderPregunta(pregunta) {
 
     return `${negocio.nombre} tiene ${empleados.length} empleados registrados y los sueldos suman aproximadamente ${formatearDinero(
       totalSueldos,
-    )}. Cuando el módulo de Recursos Humanos comparta horarios y tareas, podré detectar atrasos y problemas de carga laboral.`;
+    )}. Cuando Recursos Humanos comparta horarios y tareas, podré detectar atrasos y problemas de carga laboral.`;
   }
 
   /*
@@ -299,7 +362,7 @@ export function responderPregunta(pregunta) {
   }
 
   /*
-   * Alertas y problemas.
+   * Alertas y riesgos.
    */
   if (
     texto.includes('alerta') ||
@@ -337,7 +400,7 @@ export function responderPregunta(pregunta) {
   }
 
   /*
-   * Respuesta cuando no se reconoce la pregunta.
+   * Respuesta cuando no se reconoce la consulta.
    */
-  return 'No pude identificar exactamente la consulta. Puedo ayudarte con el estado del negocio, ventas, inventario, finanzas, empleados, reseñas, alertas y oportunidades de promoción. También puedes probar una de las preguntas sugeridas.';
+  return 'No pude identificar exactamente la consulta. Puedo ayudarte con el estado del negocio, ventas, inventario, ingredientes, finanzas, empleados, reseñas, alertas y oportunidades de promoción. También puedes probar una de las preguntas sugeridas.';
 }
