@@ -10,7 +10,7 @@ import { empleados, rrhh } from '../../data/mockData';
 import { colors, fontSize, radius, spacing } from '../../theme';
 
 export default function TareasScreen({ onBack }) {
-  const [tareas, setTareas] = useState(rrhh.tareas);
+  const [tareas, setTareas] = useState(rrhh.tareasDesempeno);
 
   const getNombre = (id) =>
     empleados.find((e) => e.id === id)?.nombre || 'Colaborador';
@@ -33,7 +33,11 @@ export default function TareasScreen({ onBack }) {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backBtn} onPress={onBack}>
+        <TouchableOpacity
+          style={styles.backBtn}
+          onPress={onBack}
+          activeOpacity={0.8}
+        >
           <Text style={styles.backBtnText}>{'< Recursos Humanos'}</Text>
         </TouchableOpacity>
         <Text style={styles.title}>4. Tareas y desempeño</Text>
@@ -93,17 +97,23 @@ const styles = StyleSheet.create({
   content: { paddingBottom: spacing.xl },
   header: {
     backgroundColor: colors.rrhh,
-    padding: spacing.lg,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.xl + 24,
+    paddingBottom: spacing.lg,
     borderBottomLeftRadius: radius.lg,
     borderBottomRightRadius: radius.lg,
+    position: 'relative',
+    zIndex: 10,
   },
   backBtn: {
     alignSelf: 'flex-start',
     backgroundColor: 'rgba(255,255,255,0.2)',
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs + 2,
+    paddingVertical: spacing.xs + 4,
     borderRadius: 999,
     marginBottom: spacing.sm,
+    zIndex: 20,
+    elevation: 20,
   },
   backBtnText: { color: colors.card, fontSize: fontSize.small, fontWeight: '700' },
   title: { color: colors.card, fontSize: fontSize.title + 2, fontWeight: '800' },
