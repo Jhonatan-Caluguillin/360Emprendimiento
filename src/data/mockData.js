@@ -118,6 +118,36 @@ export const posicionamiento = {
 
   // Hashtags base de la marca y por ciudad; el agente agrega los del producto.
   hashtagsMarca: ['#CoffeeBook', '#CafeYLibros', '#QuitoCafe'],
+
+  // ---- Campañas publicitarias (anuncios pagados) ----
+  anuncios: {
+    // Opciones que el emprendedor puede elegir.
+    presupuestos: [5, 10, 20], // USD en total
+    duraciones: [3, 7, 14], // días
+
+    // Tarifas de referencia por red para Quito (simuladas):
+    // costoMil: lo que cuesta mostrar el anuncio a 1.000 personas (CPM, en USD)
+    // tasaClics: % de personas que tocan el anuncio después de verlo (CTR)
+    tarifasPorRed: {
+      Instagram: { costoMil: 1.2, tasaClics: 1.4 },
+      Facebook: { costoMil: 0.9, tasaClics: 0.9 },
+      TikTok: { costoMil: 0.8, tasaClics: 1.1 },
+    },
+
+    // % de personas que hacen clic y terminan visitando o comprando (estimado).
+    tasaVisitas: 12,
+
+    // Resultados medidos de la última campaña, para comparar y aprender.
+    campanaAnterior: {
+      nombre: 'Combo brownie + café',
+      red: 'Instagram',
+      presupuesto: 8,
+      dias: 5,
+      alcance: 6100,
+      clics: 79,
+      ventas: 11,
+    },
+  },
 };
 
 export const rrhh = {
