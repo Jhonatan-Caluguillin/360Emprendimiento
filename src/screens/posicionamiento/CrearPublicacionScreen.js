@@ -3,8 +3,8 @@
 // El emprendedor elige en tres pasos DÓNDE publicar (red), QUÉ mostrar (producto)
 // y PARA QUÉ (objetivo). El Asesor 360 escribe la publicación: texto, hashtags,
 // formato recomendado y mejor horario, y explica por qué funciona.
-// La publicación se puede regenerar ("Otra versión") o agregar al plan de la semana,
-// que se ve en el Panel de marca.
+// La publicación se puede regenerar ("Otra versión"), agregar al plan de la semana
+// (que se ve en el Panel de marca) o promocionar como anuncio pagado (BloqueAnuncio).
 
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { posicionamiento, productos } from '../../data/mockData';
 import { colors, fontSize, radius, spacing } from '../../theme';
+import BloqueAnuncio from './BloqueAnuncio';
 import {
   AvatarAsesor,
   COLOR_MODULO,
@@ -230,6 +231,13 @@ export default function CrearPublicacionScreen({ alVolver, alAgregarAlPlan }) {
                 </Text>
               </Pressable>
             </View>
+
+            {/* Campaña publicitaria: pagar para que esta publicación llegue a más gente */}
+            <BloqueAnuncio
+              red={red}
+              objetivoId={objetivoId}
+              nombreProducto={productos.find((p) => p.id === productoId)?.nombre ?? ''}
+            />
           </>
         ) : null}
 
