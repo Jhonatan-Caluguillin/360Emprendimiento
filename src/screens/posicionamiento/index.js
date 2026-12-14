@@ -10,6 +10,8 @@
 
 import { useState } from 'react';
 
+import { posicionamiento } from '../../data/mockData';
+
 import AsesorMarketingScreen from './AsesorMarketingScreen';
 import PanelPosicionamientoScreen from './PanelPosicionamientoScreen';
 
@@ -21,11 +23,28 @@ export default function PosicionamientoModulo({ alVolver }) {
   // 'panel' = Panel de marca · 'asesor' = chat con el agente de marketing
   const [vista, setVista] = useState('panel');
 
+  // Plan de publicaciones de la semana. Vive aquí (y no dentro del panel) para que
+  // se conserve al cambiar de pantalla. Arranca con la copia de mockData; los cambios
+  // no modifican el archivo de datos, solo duran mientras la app está abierta.
+  const [plan, setPlan] = useState(posicionamiento.planSemanal);
+
+  // Marca o desmarca como hecha una publicación del plan.
+  function alternarHecho(id) {
+    setPlan((anterior) => anterior.map((p) => (p.id === id ? { ...p, hecho: !p.hecho } : p)));
+  }
+
   if (vista === 'asesor') {
     return <AsesorMarketingScreen alVolver={() => setVista('panel')} />;
   }
 
-  return <PanelPosicionamientoScreen alAbrirAsesor={() => setVista('asesor')} alVolver={alVolver} />;
+  return (
+    <PanelPosicionamientoScreen
+      alAbrirAsesor={() => setVista('asesor')}
+      plan={plan}
+      alAlternarHecho={alternarHecho}
+      alVolver={alVolver}
+    />
+  );
 }
 
 // También se exportan por separado por si el integrador prefiere una ruta por pantalla.

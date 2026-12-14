@@ -6,14 +6,14 @@
 // Muestra, de arriba hacia abajo:
 //  1. Puntaje de la marca y el diagnóstico del Asesor 360 (agente de marketing).
 //  2. Redes sociales: seguidores, crecimiento e interacción por red.
-//  3. Plan de publicaciones de la semana (se puede marcar como hecho).
+//  3. Plan de publicaciones de la semana (se puede marcar como hecho; el estado del
+//     plan vive en index.js para que la pantalla Crear publicación pueda agregarle items).
 //  4. Publicaciones recientes con sus resultados.
 //  5. Comparación con la competencia.
 //  6. Reputación digital (calificación y reseñas).
 //
 // Todos los datos vienen de `mockData.js` (sección `posicionamiento` y catálogo compartido).
 
-import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -43,20 +43,13 @@ const ICONOS_RED = {
 /**
  * @param {object} props
  * @param {() => void} props.alAbrirAsesor abre la pantalla de chat con el agente de marketing
+ * @param {object[]} props.plan publicaciones del plan de la semana (estado en index.js)
+ * @param {(id: string) => void} props.alAlternarHecho marca o desmarca una publicación como hecha
  * @param {() => void} [props.alVolver] opcional: vuelve a la pantalla anterior (lo conecta el integrador)
  */
-export default function PanelPosicionamientoScreen({ alAbrirAsesor, alVolver }) {
+export default function PanelPosicionamientoScreen({ alAbrirAsesor, plan, alAlternarHecho, alVolver }) {
   // Espacios seguros del teléfono (muesca arriba y barra de gestos abajo).
   const insets = useSafeAreaInsets();
-
-  // Copia local del plan semanal para poder marcar publicaciones como hechas.
-  // No modifica mockData: el cambio vive solo mientras la pantalla está abierta.
-  const [plan, setPlan] = useState(posicionamiento.planSemanal);
-
-  // Alterna el estado "hecho" de una publicación del plan.
-  function alternarHecho(id) {
-    setPlan((anterior) => anterior.map((p) => (p.id === id ? { ...p, hecho: !p.hecho } : p)));
-  }
 
   const hechas = plan.filter((p) => p.hecho).length;
   const { puntajeMarca, redes, publicaciones, competencia, reputacion } = posicionamiento;
@@ -136,7 +129,7 @@ export default function PanelPosicionamientoScreen({ alAbrirAsesor, alVolver }) 
           {plan.map((item) => (
             <Pressable
               key={item.id}
-              onPress={() => alternarHecho(item.id)}
+              onPress={() => alAlternarHecho(item.id)}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: item.hecho }}
               accessibilityLabel={`${item.dia}, ${item.red}: ${item.idea}`}
