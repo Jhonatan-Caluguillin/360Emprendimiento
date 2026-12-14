@@ -33,8 +33,7 @@ export default function ExperienciaModulo({ alVolver, onOpenModule }: Experienci
   const pasos = perfilCompleto && necesidades.length ? generarRuta(perfilCompleto, necesidades) : [];
 
   function cargarDemo() {
-    const demo = experiencia.perfilDemo;
-    cambiarPerfil({ nombre: demo.nombre, rubro: 'alimentos', gestion: 'cuaderno' });
+    cambiarPerfil({ ...experiencia.perfilDemo });
   }
   function volver() {
     if (vista === 'acompanamiento') setVista('ruta');

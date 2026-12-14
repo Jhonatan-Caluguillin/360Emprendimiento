@@ -69,11 +69,10 @@ export function generarRuta(perfil: PerfilCompleto, necesidades: readonly Necesi
   const areas: Area[] = seleccionadas.length ? [...seleccionadas] : ['finanzas', 'ventas', 'asesor'];
   const registroManual = perfil.gestion === 'cuaderno' || perfil.gestion === 'sin-registro';
   // Una base de registros ayuda a aprovechar los demás módulos si hoy se trabaja en papel.
-  if (registroManual) {
-    const restantes = areas.filter((id) => id !== 'finanzas');
-    areas.splice(0, areas.length, 'finanzas', ...restantes);
-  }
-  return [...new Set(areas)].map((area) => crearPaso(area, perfil));
+  const ordenadas: Area[] = registroManual
+    ? ['finanzas', ...areas.filter((id) => id !== 'finanzas')]
+    : areas;
+  return [...new Set(ordenadas)].map((area) => crearPaso(area, perfil));
 }
 
 export function calcularAvance(pasos: readonly Paso[], completados: readonly Area[]) {
