@@ -1,500 +1,187 @@
-import { useEffect, useRef, useState } from 'react';
-
+import { useState, useRef, type ComponentRef } from 'react';
+import { View, ScrollView, Pressable, Platform } from 'react-native';
+import { Surface, AppText, ProgressBar } from '@/components/atoms';
+import { colors } from '@/theme';
 import {
-    View,
-    ScrollView,
-    StyleSheet,
-    Pressable,
-    Platform,
-} from 'react-native';
-
-import {
-    AppText,
-    Surface,
-    ProgressBar,
-} from '@/components/atoms';
-
-import { colors, spacing } from '@/theme';
-
-import {
-    resumenFinanciero,
-    historialFinanciero,
-} from './datosFinancieros';
-
-import type { Gasto } from './datosFinancieros';
-
-import {
-    formatoMoneda,
-    calcularGanancia,
-    calcularMargen,
-    calcularVariacion,
-    calcularTotalGastos,
-    agruparGastosPorCategoria,
+  agruparGastosPorCategoria,
+  calcularMargen,
+  formatoMoneda as usd,
 } from './calculosFinancieros';
-
-interface Props {
-    gastos: Gasto[];
-}
-
-const porcentaje = (valor: number) =>
-    valor.toFixed(2).replace('.', ',') + ' %';
-
-export default function CarruselFinanciero({
-                                               gastos,
-                                           }: Props) {
-
-    const scrollRef = useRef<ScrollView>(null);
-
-    const [pagina, setPagina] = useState(0);
-    const [ancho, setAncho] = useState(0);
-
-    const separacion = 12;
-    const anchoTarjeta = Math.max(1, ancho - 28);
-    const intervalo = anchoTarjeta + separacion;
-
-    const ingresos = resumenFinanciero.ingresos;
-    const totalGastos = calcularTotalGastos(gastos);
-
-    const ganancia = calcularGanancia(
-        ingresos,
-        totalGastos
-    );
-
-    const margen = calcularMargen(
-        ingresos,
-        totalGastos
-    );
-
-    const categorias = agruparGastosPorCategoria(gastos);
-
-    const anterior =
-        historialFinanciero[historialFinanciero.length - 2];
-
-    const gananciaAnterior = anterior
-        ? calcularGanancia(
-            anterior.ingresos,
-            anterior.gastos
-        )
-        : 0;
-
-    const variacion = calcularVariacion(
-        ganancia,
-        gananciaAnterior
-    );
-
-    const maximo = Math.max(ingresos, totalGastos, 1);
-
-    const cambiarPagina = (indice: number) => {
-        setPagina(indice);
-
-        scrollRef.current?.scrollTo({
-            x: indice * intervalo,
-            animated: true,
-        });
-    };
-
-    useEffect(() => {
-        if (ancho > 0) {
-            setPagina(0);
-
-            scrollRef.current?.scrollTo({
-                x: 0,
-                animated: false,
-            });
+import type { Gasto } from './datosFinancieros';
+import { periodos, pct, s } from './comun';
+export default function CarruselFinanciero({ gastos }: { gastos: Gasto[] }) {
+  const ref = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [ancho, medir] = useState(0);
+  const [pagina, seleccionar] = useState(0);
+  const paso = ancho - 16;
+  const meses = periodos(gastos);
+  const m = meses[meses.length - 1];
+  const margen = calcularMargen(m.ingresos, m.gastos);
+  const max = Math.max(1, m.ingresos, m.gastos);
+  const lista = agruparGastosPorCategoria(gastos).slice(0, 3);
+  const titulos = ['Resultado', 'Margen', 'Gastos'];
+  const tarjeta = {
+    width: paso - 12,
+    flexShrink: 0,
+    justifyContent: 'center' as const,
+  };
+  const snap =
+    Platform.OS === 'web' ? ({ scrollSnapAlign: 'start' } as object) : {};
+  return (
+    <View
+      onLayout={(e) => {
+        const w = Math.round(e.nativeEvent.layout.width);
+        if (w !== ancho) {
+          medir(w);
+          seleccionar(0);
         }
-    }, [ancho]);
-
-    const colorResultado =
-        ganancia < 0 ? colors.danger : colors.navy;
-
-    const etiquetas = [
-        'Resultado mensual',
-        'Distribución del dinero',
-        'Principales gastos',
-    ];
-
-    return (
-        <View
-            onLayout={(evento) =>
-                setAncho(evento.nativeEvent.layout.width)
-            }
+      }}
+    >
+      {ancho > 40 && (
+        <ScrollView
+          key={ancho}
+          ref={ref}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          snapToInterval={paso}
+          decelerationRate="fast"
+          style={
+            Platform.OS === 'web'
+              ? ({ scrollSnapType: 'x mandatory' } as object)
+              : undefined
+          }
+          contentContainerStyle={{ gap: 12, paddingRight: 28 }}
+          scrollEventThrottle={32}
+          onScroll={(e) =>
+            seleccionar(
+              Math.min(
+                2,
+                Math.max(0, Math.round(e.nativeEvent.contentOffset.x / paso)),
+              ),
+            )
+          }
         >
-
-            {ancho > 0 && (
-
-                <ScrollView
-                    ref={scrollRef}
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    snapToInterval={intervalo}
-                    decelerationRate="fast"
-                    scrollEventThrottle={16}
-                    contentContainerStyle={{
-                        gap: separacion,
-                        paddingRight: 28,
-                    }}
-                    onScroll={(evento) => {
-                        const posicion =
-                            evento.nativeEvent.contentOffset.x;
-
-                        const indice = Math.max(
-                            0,
-                            Math.min(
-                                2,
-                                Math.round(posicion / intervalo)
-                            )
-                        );
-
-                        setPagina(indice);
-                    }}
-                >
-
-                    {/* TARJETA 1: Resultado mensual */}
-
-                    <Surface
-                        style={[
-                            styles.tarjeta,
-                            { width: anchoTarjeta },
-                        ]}
-                    >
-
-                        <AppText
-                            variant="subtitle"
-                            style={styles.titulo}
-                        >
-                            {ganancia < 0
-                                ? 'Pérdida'
-                                : ganancia > 0
-                                    ? 'Ganancia'
-                                    : 'En equilibrio'}
-                            {' · '}
-                            {resumenFinanciero.mes}
-                        </AppText>
-
-                        <AppText
-                            variant="metric"
-                            style={[
-                                styles.monto,
-                                { color: colorResultado },
-                            ]}
-                        >
-                            {formatoMoneda(ganancia)}
-                        </AppText>
-
-                        <AppText
-                            variant="caption"
-                            style={styles.comparacion}
-                        >
-                            {variacion === null
-                                ? 'Sin periodo anterior comparable'
-                                : `${variacion >= 0 ? '↑' : '↓'} ${
-                                    porcentaje(Math.abs(variacion))
-                                } frente al mes anterior`}
-                        </AppText>
-
-                        <View style={styles.fila}>
-
-                            <AppText>Ingresos</AppText>
-
-                            <AppText style={styles.valor}>
-                                {formatoMoneda(ingresos)}
-                            </AppText>
-
-                        </View>
-
-                        <ProgressBar
-                            label="Ingresos del mes"
-                            value={(ingresos / maximo) * 100}
-                            color={colors.primary}
-                        />
-
-                        <View style={styles.fila}>
-
-                            <AppText>Gastos</AppText>
-
-                            <AppText style={styles.valor}>
-                                {formatoMoneda(totalGastos)}
-                            </AppText>
-
-                        </View>
-
-                        <ProgressBar
-                            label="Gastos del mes"
-                            value={(totalGastos / maximo) * 100}
-                            color={colors.warning}
-                        />
-
-                    </Surface>
-
-                    {/* TARJETA 2: Distribución del dinero */}
-
-                    <Surface
-                        style={[
-                            styles.tarjeta,
-                            { width: anchoTarjeta },
-                        ]}
-                    >
-
-                        <AppText
-                            variant="subtitle"
-                            style={styles.titulo}
-                        >
-                            ¿A dónde va tu dinero?
-                        </AppText>
-
-                        {margen !== null && margen >= 0 ? (
-
-                            <>
-                                <AppText>
-                                    De cada $100 vendidos conservas
-                                </AppText>
-
-                                <AppText
-                                    variant="metric"
-                                    style={styles.monto}
-                                >
-                                    {formatoMoneda(margen)}
-                                </AppText>
-
-                                <View
-                                    style={styles.barra}
-                                    accessible
-                                    accessibilityLabel={
-                                        `Gastos ${porcentaje(100 - margen)}. ` +
-                                        `Ganancia ${porcentaje(margen)}`
-                                    }
-                                >
-                                    <View
-                                        style={{
-                                            flex: 100 - margen,
-                                            backgroundColor: colors.warning,
-                                        }}
-                                    />
-
-                                    <View
-                                        style={{
-                                            flex: margen,
-                                            backgroundColor: colors.success,
-                                        }}
-                                    />
-
-                                </View>
-
-                                <View style={styles.fila}>
-                                    <AppText>Gastos</AppText>
-
-                                    <AppText style={styles.valor}>
-                                        {porcentaje(100 - margen)}
-                                    </AppText>
-                                </View>
-
-                                <View style={styles.fila}>
-                                    <AppText>Ganancia</AppText>
-
-                                    <AppText style={styles.valor}>
-                                        {porcentaje(margen)}
-                                    </AppText>
-                                </View>
-                            </>
-
-                        ) : (
-
-                            <AppText>
-                                {ingresos === 0
-                                    ? 'Todavía no tienes ingresos registrados.'
-                                    : `Tus gastos superan tus ingresos en ${
-                                        formatoMoneda(Math.abs(ganancia))
-                                    }. Revisa tus costos de producción.`}
-                            </AppText>
-
-                        )}
-
-                    </Surface>
-
-                    {/* TARJETA 3: Principales gastos */}
-
-                    <Surface
-                        style={[
-                            styles.tarjeta,
-                            { width: anchoTarjeta },
-                        ]}
-                    >
-
-                        <AppText
-                            variant="subtitle"
-                            style={styles.titulo}
-                        >
-                            Principales gastos
-                        </AppText>
-
-                        {categorias.length === 0 && (
-                            <AppText>
-                                Todavía no tienes gastos registrados.
-                            </AppText>
-                        )}
-
-                        {categorias.slice(0, 3).map((item) => (
-
-                            <View
-                                key={item.categoria}
-                                style={styles.categoria}
-                            >
-
-                                <View style={styles.fila}>
-
-                                    <AppText>
-                                        {item.categoria}
-                                    </AppText>
-
-                                    <AppText style={styles.valor}>
-                                        {porcentaje(item.porcentaje)}
-                                    </AppText>
-
-                                </View>
-
-                                <ProgressBar
-                                    label={item.categoria}
-                                    value={item.porcentaje}
-                                    color={colors.finanzas}
-                                />
-
-                            </View>
-
-                        ))}
-
-                        <AppText variant="caption">
-                            Porcentaje del total de gastos.
-                        </AppText>
-
-                    </Surface>
-
-                </ScrollView>
-
-            )}
-
-            {/* Indicadores interactivos */}
-
-            <View style={styles.indicadores}>
-
-                {etiquetas.map((etiqueta, indice) => (
-
-                    <Pressable
-                        key={etiqueta}
-                        onPress={() => cambiarPagina(indice)}
-                        accessibilityRole="button"
-                        accessibilityLabel={
-                            `${etiqueta}, tarjeta ${indice + 1} de 3`
-                        }
-                        accessibilityState={{
-                            selected: pagina === indice,
-                        }}
-                        style={styles.zonaIndicador}
-                    >
-
-                        <View
-                            style={[
-                                styles.punto,
-                                pagina === indice && styles.puntoActivo,
-                            ]}
-                        />
-
-                    </Pressable>
-
-                ))}
-
-            </View>
-
-            {Platform.OS === 'web' && (
-                <AppText
-                    variant="caption"
-                    style={styles.ayuda}
-                >
-                    Selecciona los puntos para cambiar de tarjeta
+          <Surface style={[tarjeta, snap]}>
+            <AppText variant="subtitle" style={s.title}>
+              {m.neto < 0
+                ? 'Pérdida'
+                : m.neto === 0
+                  ? 'En equilibrio'
+                  : 'Ganancia'}{' '}
+              · {m.mes}
+            </AppText>
+            <AppText variant="metric" style={[s.title, { fontSize: 28 }]}>
+              {usd(m.neto)}
+            </AppText>
+            <AppText>{m.tendencia}</AppText>
+            {[m.ingresos, m.gastos].map((v, i) => (
+              <View key={i} style={s.row}>
+                <AppText>{i ? 'Gastos' : 'Ingresos'}</AppText>
+                <View style={{ flex: 1, minWidth: 32 }}>
+                  <ProgressBar
+                    value={(100 * v) / max}
+                    label={
+                      i
+                        ? 'Gastos respecto al importe mayor'
+                        : 'Ingresos respecto al importe mayor'
+                    }
+                    color={i ? colors.warning : colors.primary}
+                  />
+                </View>
+                <AppText style={s.title}>{usd(v)}</AppText>
+              </View>
+            ))}
+          </Surface>
+          <Surface style={[tarjeta, snap]}>
+            <AppText variant="subtitle" style={s.title}>
+              ¿A dónde va tu dinero?
+            </AppText>
+            {margen === null ? (
+              <AppText>Sin ingresos. Gastos de {usd(m.gastos)}.</AppText>
+            ) : margen < 0 ? (
+              <AppText>
+                Te faltan {usd(-m.neto)} para cubrir los gastos.
+              </AppText>
+            ) : (
+              <>
+                <AppText>De cada $100 te quedan</AppText>
+                <AppText variant="metric" style={s.title}>
+                  {usd(margen)}
                 </AppText>
+                <View
+                  style={{
+                    height: 12,
+                    flexDirection: 'row',
+                    borderRadius: 6,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <View
+                    style={{
+                      flex: 100 - margen,
+                      backgroundColor: colors.warning,
+                    }}
+                  />
+                  <View
+                    style={{ flex: margen, backgroundColor: colors.success }}
+                  />
+                </View>
+                <AppText>
+                  Gastos {pct(100 - margen)} · Margen {pct(margen)}
+                </AppText>
+              </>
             )}
-
-        </View>
-    );
+          </Surface>
+          <Surface style={[tarjeta, snap]}>
+            <AppText variant="subtitle" style={s.title}>
+              En qué gastaste más
+            </AppText>
+            {!lista.length && <AppText>Sin gastos registrados.</AppText>}
+            {lista.map((c) => (
+              <View key={c.categoria} style={{ gap: 5 }}>
+                <View style={s.row}>
+                  <AppText>{c.categoria}</AppText>
+                  <AppText>{pct(c.porcentaje)}</AppText>
+                </View>
+                <ProgressBar
+                  label={c.categoria}
+                  value={c.porcentaje}
+                  color={colors.finanzas}
+                />
+              </View>
+            ))}
+          </Surface>
+        </ScrollView>
+      )}
+      <View style={[s.row, { justifyContent: 'center', gap: 0 }]}>
+        {titulos.map((t, i) => (
+          <Pressable
+            key={t}
+            accessibilityRole="button"
+            accessibilityLabel={t + ', ' + (i + 1) + ' de 3'}
+            accessibilityState={{ selected: i === pagina }}
+            style={{
+              width: 48,
+              height: 48,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            onPress={() =>
+              ref.current?.scrollTo({ x: paso * i, animated: false })
+            }
+          >
+            <View
+              style={{
+                width: i === pagina ? 22 : 8,
+                height: 8,
+                borderRadius: 5,
+                backgroundColor:
+                  i === pagina ? colors.primary : colors.textMuted,
+              }}
+            />
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
 }
-
-const styles = StyleSheet.create({
-
-    tarjeta: {
-        padding: spacing.md,
-        gap: spacing.sm,
-        justifyContent: 'center',
-    },
-
-    titulo: {
-        fontWeight: '700',
-        color: colors.navy,
-    },
-
-    monto: {
-        color: colors.navy,
-        fontSize: 29,
-        fontWeight: '800',
-    },
-
-    comparacion: {
-        color: colors.navy,
-        fontWeight: '600',
-    },
-
-    fila: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: spacing.xs,
-    },
-
-    valor: {
-        fontWeight: '700',
-        color: colors.navy,
-    },
-
-    categoria: {
-        gap: spacing.xs,
-        paddingVertical: 3,
-    },
-
-    barra: {
-        height: 13,
-        flexDirection: 'row',
-        borderRadius: 8,
-        overflow: 'hidden',
-        backgroundColor: colors.border,
-    },
-
-    indicadores: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-
-    zonaIndicador: {
-        width: 48,
-        height: 48,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    punto: {
-        width: 8,
-        height: 8,
-        borderRadius: 8,
-        backgroundColor: colors.textMuted,
-    },
-
-    puntoActivo: {
-        width: 22,
-        backgroundColor: colors.primary,
-    },
-
-    ayuda: {
-        textAlign: 'center',
-        color: colors.navy,
-    },
-
-});
