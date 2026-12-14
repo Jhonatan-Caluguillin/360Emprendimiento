@@ -325,7 +325,81 @@ export const finanzas = {
 };
 
 export const asesor = {
-  // Xavier: consejos, alertas y oportunidades...
+  estadoGeneral: {
+    nivel: 'Atención',
+    mensaje:
+      'Tu negocio está generando ganancias, pero tiene tareas importantes que debes atender esta semana.',
+  },
+
+  alertas: [
+    {
+      id: 'alerta-stock-brownie',
+      prioridad: 'alta',
+      area: 'Stock',
+      titulo: 'Brownie con stock bajo',
+      mensaje: 'Quedan 18 unidades y el mínimo recomendado es 25.',
+      recomendacion: 'Produce o compra al menos 7 unidades.',
+      productoId: 'p3',
+    },
+    {
+      id: 'alerta-resenas',
+      prioridad: 'media',
+      area: 'Posicionamiento',
+      titulo: 'Reseñas pendientes',
+      mensaje: 'Existen 7 reseñas de clientes sin responder.',
+      recomendacion:
+        'Responde primero las reseñas de menor calificación.',
+    },
+  ],
+
+  oportunidades: [
+    {
+      id: 'oportunidad-tiktok',
+      area: 'Posicionamiento',
+      titulo: 'Aprovecha el crecimiento de TikTok',
+      mensaje: 'TikTok creció 21% frente al mes anterior.',
+      recomendacion:
+        'Publica un video corto mostrando la preparación del cappuccino.',
+      productoId: 'p2',
+    },
+    {
+      id: 'oportunidad-ganancia',
+      area: 'Finanzas',
+      titulo: 'Protege parte de la ganancia',
+      mensaje: 'Coffee Book obtuvo una ganancia de $16.470.',
+      recomendacion:
+        'Separa una parte de la ganancia como fondo de emergencia.',
+    },
+  ],
+
+  planSemanal: [
+    {
+      id: 'plan-reponer',
+      titulo: 'Reponer brownies',
+      detalle: 'El stock está por debajo del mínimo recomendado.',
+      completada: false,
+    },
+    {
+      id: 'plan-resenas',
+      titulo: 'Responder las reseñas pendientes',
+      detalle: 'Responder a los clientes mejora la reputación del negocio.',
+      completada: false,
+    },
+    {
+      id: 'plan-tiktok',
+      titulo: 'Publicar un video en TikTok',
+      detalle: 'TikTok es la red social con mayor crecimiento.',
+      completada: false,
+    },
+  ],
+
+  preguntasSugeridas: [
+    '¿Cómo está mi negocio?',
+    '¿Qué debo resolver primero?',
+    '¿Qué producto debo promocionar?',
+    '¿Cómo están mis finanzas?',
+    'Dame mi plan de esta semana',
+  ],
 };
 
 export const experiencia = {
