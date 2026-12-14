@@ -1,9 +1,8 @@
 import { View } from 'react-native';
 import { AppText, AppIcon, Button } from '@/components/atoms';
 import { AdvisorNote } from '@/components/molecules';
-import { ModuleMenu } from '@/components/organisms';
 import { ScreenContainer } from '@/components/templates';
-import { colors, radius, spacing } from '@/theme';
+import { colors, spacing } from '@/theme';
 import { negocioFinanciero, type Gasto } from './datosFinancieros';
 import {
   agruparGastosPorCategoria,
@@ -18,7 +17,8 @@ type Props = {
   onBack?: () => void;
 };
 export default function PanelFinancieroScreen({ gastos, ir, onBack }: Props) {
-  const top = agruparGastosPorCategoria(gastos)[0];
+  const categorias = agruparGastosPorCategoria(gastos);
+  const top = categorias[0];
   const meses = periodos(gastos);
   const m = meses[meses.length - 1];
   return (
@@ -26,86 +26,45 @@ export default function PanelFinancieroScreen({ gastos, ir, onBack }: Props) {
       {onBack && (
         <Button label="Volver al inicio" variant="secondary" onPress={onBack} />
       )}
-      <View
-        style={[
-          s.wrap,
-          {
-            backgroundColor: colors.finanzas,
-            padding: spacing.md,
-            borderRadius: radius.lg,
-            alignItems: 'center',
-          },
-        ]}
-      >
+      <View style={[s.wrap, { alignItems: 'center' }]}>
         <AppIcon
           icon={{ ios: 'chart.line.uptrend.xyaxis', android: 'monitoring' }}
-          size={30}
-          color={colors.text}
+          size={26}
+          color={colors.navy}
         />
         <View style={{ flex: 1 }}>
-          <AppText variant="title" accessibilityRole="header">
+          <AppText variant="title" tone="brand" accessibilityRole="header">
             Finanzas y reportes
           </AppText>
           <AppText>
-            {negocioFinanciero.nombre} · {m.mes}
+            {negocioFinanciero.nombre} · {m.mes} 2026
           </AppText>
         </View>
       </View>
-      <View style={{ gap: 8 }}>
-        <AppText variant="title" accessibilityRole="header" style={s.title}>
-          Lo más destacado
-        </AppText>
-        <CarruselFinanciero gastos={gastos} />
+      <View>
+        <CarruselFinanciero mes={m} categorias={categorias} />
+        <View style={s.wrap}>
+          <Button label="Registrar gasto" icon={{ ios: 'plus', android: 'add' }}
+            style={acceso} onPress={() => ir('nuevo')} />
+          <Button label="Mis gastos" icon={{ ios: 'list.bullet', android: 'list' }}
+            variant="outline" style={acceso} onPress={() => ir('gastos')} />
+          <Button label="Reportes" icon={{ ios: 'chart.bar.fill', android: 'bar_chart' }}
+            variant="outline" style={acceso} onPress={() => ir('reportes')} />
+          <Button label="Calculadoras" icon={{ ios: 'function', android: 'calculate' }}
+            variant="outline" style={acceso} onPress={() => ir('calculos')} />
+        </View>
       </View>
-      <ModuleMenu
-        layout="grid"
-        items={[
-          {
-            id: 'nuevo',
-            title: 'Registrar gasto',
-            description: 'Anota una compra',
-            icon: { ios: 'plus', android: 'add' },
-            accent: colors.primary,
-            onPress: () => ir('nuevo'),
-          },
-          {
-            id: 'gastos',
-            title: 'Mis gastos',
-            description: 'Busca y corrige',
-            icon: { ios: 'list.bullet', android: 'list' },
-            accent: colors.posicionamiento,
-            onPress: () => ir('gastos'),
-          },
-          {
-            id: 'reportes',
-            title: 'Reportes',
-            description: 'Compara meses',
-            icon: { ios: 'chart.bar.fill', android: 'bar_chart' },
-            accent: colors.rrhh,
-            onPress: () => ir('reportes'),
-          },
-          {
-            id: 'calculos',
-            title: 'Calculadoras',
-            description: 'Metas y sobrantes',
-            icon: { ios: 'function', android: 'calculate' },
-            accent: colors.stock,
-            onPress: () => ir('calculos'),
-          },
-        ]}
-      />
       <AdvisorNote
         message={
           top && m.neto > 0
-            ? 'El mayor gasto es ' +
-              top.categoria.toLowerCase() +
-              '. ' +
-              (top.categoria === 'Materia prima'
-                ? 'Compara el precio por kilo de harina y mide el pan que sobra al cierre.'
-                : 'Revisa los movimientos de esta categoría antes de ajustar el presupuesto.')
+            ? top.categoria === 'Materia prima'
+              ? 'Tu mayor gasto es la materia prima. Anota cuánto pan sobra antes de ajustar la próxima hornada.'
+              : `Tu mayor gasto es ${top.categoria.toLowerCase()}. Revisa sus movimientos en Mis gastos.`
             : generarConsejoFinanciero(m.ingresos, m.gastos)
         }
       />
     </ScreenContainer>
   );
 }
+
+const acceso = { flexBasis: '47%' as const, flexGrow: 1, paddingHorizontal: spacing.xs };

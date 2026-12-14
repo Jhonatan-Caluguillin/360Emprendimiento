@@ -1,5 +1,5 @@
 import { useState, useRef, type ComponentRef } from 'react';
-import { View, ScrollView, Pressable, Platform } from 'react-native';
+import { View, ScrollView, Pressable } from 'react-native';
 import { Surface, AppText, ProgressBar } from '@/components/atoms';
 import { colors } from '@/theme';
 import {
@@ -7,30 +7,35 @@ import {
   calcularMargen,
   formatoMoneda as usd,
 } from './calculosFinancieros';
-import type { Gasto } from './datosFinancieros';
 import { periodos, pct, s } from './comun';
-export default function CarruselFinanciero({ gastos }: { gastos: Gasto[] }) {
+
+const titulos = ['Resultado', 'Margen', 'Gastos'];
+type Props = {
+  mes: ReturnType<typeof periodos>[number];
+  categorias: ReturnType<typeof agruparGastosPorCategoria>;
+};
+
+export default function CarruselFinanciero({ mes: m, categorias }: Props) {
   const ref = useRef<ComponentRef<typeof ScrollView>>(null);
   const [ancho, medir] = useState(0);
   const [pagina, seleccionar] = useState(0);
-  const paso = ancho - 16;
-  const meses = periodos(gastos);
-  const m = meses[meses.length - 1];
   const margen = calcularMargen(m.ingresos, m.gastos);
   const max = Math.max(1, m.ingresos, m.gastos);
-  const lista = agruparGastosPorCategoria(gastos).slice(0, 3);
-  const titulos = ['Resultado', 'Margen', 'Gastos'];
+  const lista = categorias.slice(0, 3);
+  const perdida = m.neto < 0;
+  const estado = perdida ? 'Perdiste' : m.neto > 0 ? 'Ganaste'
+    : m.ingresos === 0 ? 'Sin movimientos' : 'En equilibrio';
   const tarjeta = {
-    width: paso - 12,
+    width: ancho,
     flexShrink: 0,
     justifyContent: 'center' as const,
+    borderTopWidth: 3,
+    borderTopColor: colors.finanzas,
   };
-  const snap =
-    Platform.OS === 'web' ? ({ scrollSnapAlign: 'start' } as object) : {};
   return (
     <View
       onLayout={(e) => {
-        const w = Math.round(e.nativeEvent.layout.width);
+        const w = e.nativeEvent.layout.width;
         if (w !== ancho) {
           medir(w);
           seleccionar(0);
@@ -43,62 +48,47 @@ export default function CarruselFinanciero({ gastos }: { gastos: Gasto[] }) {
           ref={ref}
           horizontal
           showsHorizontalScrollIndicator={false}
-          snapToInterval={paso}
-          decelerationRate="fast"
-          style={
-            Platform.OS === 'web'
-              ? ({ scrollSnapType: 'x mandatory' } as object)
-              : undefined
-          }
-          contentContainerStyle={{ gap: 12, paddingRight: 28 }}
+          pagingEnabled
+          directionalLockEnabled
           scrollEventThrottle={32}
           onScroll={(e) =>
             seleccionar(
               Math.min(
-                2,
-                Math.max(0, Math.round(e.nativeEvent.contentOffset.x / paso)),
+                titulos.length - 1,
+                Math.max(0, Math.round(e.nativeEvent.contentOffset.x / ancho)),
               ),
             )
           }
         >
-          <Surface style={[tarjeta, snap]}>
-            <AppText variant="subtitle" style={s.title}>
-              {m.neto < 0
-                ? 'Pérdida'
-                : m.neto === 0
-                  ? 'En equilibrio'
-                  : 'Ganancia'}{' '}
-              · {m.mes}
+          <Surface style={tarjeta}>
+            <AppText variant="subtitle" accessibilityRole="header" tone="brand">
+              {estado}
             </AppText>
-            <AppText variant="metric" style={[s.title, { fontSize: 28 }]}>
-              {usd(m.neto)}
+            <AppText variant="metric" style={{ color: perdida ? colors.danger : colors.navy }}>
+              {usd(Math.abs(m.neto))}
             </AppText>
-            <AppText>{m.tendencia}</AppText>
+            <AppText>{m.tendencia.replace(' vs. ', ' frente a ')}</AppText>
             {[m.ingresos, m.gastos].map((v, i) => (
-              <View key={i} style={s.row}>
-                <AppText>{i ? 'Gastos' : 'Ingresos'}</AppText>
-                <View style={{ flex: 1, minWidth: 32 }}>
-                  <ProgressBar
-                    value={(100 * v) / max}
-                    label={
-                      i
-                        ? 'Gastos respecto al importe mayor'
-                        : 'Ingresos respecto al importe mayor'
-                    }
-                    color={i ? colors.warning : colors.primary}
-                  />
+              <View key={i} style={{ gap: 4 }}>
+                <View style={s.row}>
+                  <AppText>{i ? 'Gastos' : 'Ingresos'}</AppText>
+                  <AppText style={s.title}>{usd(v)}</AppText>
                 </View>
-                <AppText style={s.title}>{usd(v)}</AppText>
+                <ProgressBar
+                  value={(100 * v) / max}
+                  label={i ? 'Gastos respecto al importe mayor' : 'Ingresos respecto al importe mayor'}
+                  color={i ? colors.warning : colors.primary}
+                />
               </View>
             ))}
           </Surface>
-          <Surface style={[tarjeta, snap]}>
+          <Surface style={tarjeta}>
             <AppText variant="subtitle" style={s.title}>
               ¿A dónde va tu dinero?
             </AppText>
             {margen === null ? (
               <AppText>Sin ingresos. Gastos de {usd(m.gastos)}.</AppText>
-            ) : margen < 0 ? (
+            ) : perdida ? (
               <AppText>
                 Te faltan {usd(-m.neto)} para cubrir los gastos.
               </AppText>
@@ -132,7 +122,7 @@ export default function CarruselFinanciero({ gastos }: { gastos: Gasto[] }) {
               </>
             )}
           </Surface>
-          <Surface style={[tarjeta, snap]}>
+          <Surface style={tarjeta}>
             <AppText variant="subtitle" style={s.title}>
               En qué gastaste más
             </AppText>
@@ -167,7 +157,7 @@ export default function CarruselFinanciero({ gastos }: { gastos: Gasto[] }) {
               justifyContent: 'center',
             }}
             onPress={() =>
-              ref.current?.scrollTo({ x: paso * i, animated: false })
+              ref.current?.scrollTo({ x: ancho * i, animated: true })
             }
           >
             <View
