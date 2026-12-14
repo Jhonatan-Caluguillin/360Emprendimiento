@@ -151,7 +151,169 @@ export const posicionamiento = {
 };
 
 export const rrhh = {
-  // Abel: horarios, tareas, pagos...
+  // Abel: colaboradores, asistencia y horarios, nómina, tareas y desempeño, capacitación...
+  consejoAsesor:
+    'Una breve reunión semanal con tu equipo ayuda a detectar problemas antes de que crezcan.',
+
+  // 1. Colaboradores (enlazado con `empleados` mediante `empleadoId`)
+  colaboradoresDetalle: [
+    {
+      empleadoId: 'e1',
+      turno: 'Mañana · 07:30 - 15:30',
+      estado: 'Activo',
+      telefono: '099 412 8810',
+      ingreso: 'Ene 2025',
+      especialidad: 'Latte art y preparación de espresso',
+      puntualidad: 96,
+      tareasCompletadas: 92,
+    },
+    {
+      empleadoId: 'e2',
+      turno: 'Tarde · 12:30 - 20:30',
+      estado: 'Activo',
+      telefono: '098 730 4421',
+      ingreso: 'Mar 2025',
+      especialidad: 'Caja, facturación y atención al cliente',
+      puntualidad: 91,
+      tareasCompletadas: 88,
+    },
+    {
+      empleadoId: 'e3',
+      turno: 'Mañana · 08:00 - 16:00',
+      estado: 'Activo',
+      telefono: '099 815 2039',
+      ingreso: 'Feb 2025',
+      especialidad: 'Repostería (brownies) y sánduches',
+      puntualidad: 98,
+      tareasCompletadas: 95,
+    },
+  ],
+
+  // 2. Asistencia y horarios
+  asistenciaHorarios: [
+    {
+      id: 'a1',
+      empleadoId: 'e1',
+      dia: 'Hoy · Lun 14/12',
+      programado: '07:30 - 15:30',
+      entrada: '07:28',
+      salida: '15:32',
+      estado: 'A tiempo',
+    },
+    {
+      id: 'a2',
+      empleadoId: 'e2',
+      dia: 'Hoy · Lun 14/12',
+      programado: '12:30 - 20:30',
+      entrada: '12:39',
+      salida: 'En turno',
+      estado: 'Retraso leve',
+    },
+    {
+      id: 'a3',
+      empleadoId: 'e3',
+      dia: 'Hoy · Lun 14/12',
+      programado: '08:00 - 16:00',
+      entrada: '07:55',
+      salida: '16:00',
+      estado: 'A tiempo',
+    },
+  ],
+
+  // 3. Nómina (el sueldo base se toma directamente de `empleados`)
+  nomina: [
+    {
+      id: 'n1',
+      empleadoId: 'e1',
+      bono: 35,
+      descuento: 0,
+      estadoPago: 'Pagado',
+      fechaPago: '05/12/2026',
+    },
+    {
+      id: 'n2',
+      empleadoId: 'e2',
+      bono: 20,
+      descuento: 10,
+      estadoPago: 'Pendiente',
+      fechaPago: '15/12/2026',
+    },
+    {
+      id: 'n3',
+      empleadoId: 'e3',
+      bono: 40,
+      descuento: 0,
+      estadoPago: 'Pagado',
+      fechaPago: '05/12/2026',
+    },
+  ],
+
+  // 4. Tareas y desempeño
+  tareasDesempeno: [
+    {
+      id: 't1',
+      empleadoId: 'e1',
+      titulo: 'Calibrar molino y limpiar grupo de espresso',
+      prioridad: 'Alta',
+      completada: true,
+      puntaje: 4.8,
+    },
+    {
+      id: 't2',
+      empleadoId: 'e2',
+      titulo: 'Cuadre de caja y respaldo de comprobantes',
+      prioridad: 'Alta',
+      completada: false,
+      puntaje: 4.3,
+    },
+    {
+      id: 't3',
+      empleadoId: 'e3',
+      titulo: 'Hornear lote de brownies y revisar stock de sánduches',
+      prioridad: 'Media',
+      completada: true,
+      puntaje: 4.9,
+    },
+    {
+      id: 't4',
+      empleadoId: 'e1',
+      titulo: 'Sugerir maridaje café + libro en barra',
+      prioridad: 'Media',
+      completada: false,
+      puntaje: 4.6,
+    },
+  ],
+
+  // 5. Capacitación
+  capacitaciones: [
+    {
+      id: 'c1',
+      titulo: 'Atención ágil en horas pico',
+      duracion: '45 min',
+      categoria: 'Servicio al cliente',
+      progreso: 100,
+      asignadoA: ['e1', 'e2', 'e3'],
+      alerta: 'Ideal para reducir demoras de fines de semana.',
+    },
+    {
+      id: 'c2',
+      titulo: 'Buenas prácticas de manipulación e higiene',
+      duracion: '1 h 10 min',
+      categoria: 'Calidad y seguridad',
+      progreso: 75,
+      asignadoA: ['e1', 'e3'],
+      alerta: 'Refuerza estándares en barra y cocina.',
+    },
+    {
+      id: 'c3',
+      titulo: 'Venta sugerida en cafetería-librería',
+      duracion: '35 min',
+      categoria: 'Ventas y motivación',
+      progreso: 40,
+      asignadoA: ['e2'],
+      alerta: 'Ayuda a impulsar combos y ticket promedio.',
+    },
+  ],
 };
 
 export const stock = {
