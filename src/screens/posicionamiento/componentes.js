@@ -21,6 +21,11 @@ export function conAlfa(hex, alfa) {
   return `${hex}${alfa}`;
 }
 
+// Escribe un decimal con coma, como se usa en Ecuador: 4.8 → "4,8".
+export function formatoDecimal(numero) {
+  return String(numero).replace('.', ',');
+}
+
 // Formatea números grandes en estilo corto: 3840 → "3,8 mil".
 export function formatoCorto(numero) {
   if (numero >= 1000) {

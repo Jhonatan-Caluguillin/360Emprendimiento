@@ -29,6 +29,7 @@ import {
   Variacion,
   conAlfa,
   formatoCorto,
+  formatoDecimal,
 } from './componentes';
 import { DIAGNOSTICO_PANEL } from './respuestasMarketing';
 
@@ -99,7 +100,7 @@ export default function PanelPosicionamientoScreen({ alAbrirAsesor, alVolver }) 
             <View style={[estilos.barraRelleno, { width: `${puntajeMarca.valor}%` }]} />
           </View>
           <Text style={estilos.textoSuave}>
-            {formatoCorto(seguidoresTotales)} seguidores en {redes.length} redes · {reputacion.calificacion}⭐ en Google
+            {formatoCorto(seguidoresTotales)} seguidores en {redes.length} redes · {formatoDecimal(reputacion.calificacion)}⭐ en Google
           </Text>
         </Tarjeta>
 
@@ -121,7 +122,7 @@ export default function PanelPosicionamientoScreen({ alAbrirAsesor, alVolver }) 
               <Text style={estilos.redNombre}>{red.red}</Text>
               <Text style={estilos.redSeguidores}>{formatoCorto(red.seguidores)}</Text>
               <Variacion valor={red.crecimiento} />
-              <Text style={estilos.textoSuave}>{red.interaccion}% interacción</Text>
+              <Text style={estilos.textoSuave}>{formatoDecimal(red.interaccion)}% interacción</Text>
             </Tarjeta>
           ))}
         </View>
@@ -198,8 +199,8 @@ export default function PanelPosicionamientoScreen({ alAbrirAsesor, alVolver }) 
                 {c.nombre}
               </Text>
               <Text style={estilos.compDato}>{formatoCorto(c.seguidores)}</Text>
-              <Text style={estilos.compDato}>{c.calificacion}</Text>
-              <Text style={estilos.compDato}>${c.precioCafe.toFixed(2)}</Text>
+              <Text style={estilos.compDato}>{formatoDecimal(c.calificacion)}</Text>
+              <Text style={estilos.compDato}>${formatoDecimal(c.precioCafe.toFixed(2))}</Text>
             </View>
           ))}
         </Tarjeta>
@@ -208,7 +209,7 @@ export default function PanelPosicionamientoScreen({ alAbrirAsesor, alVolver }) 
         <TituloSeccion titulo="Reputación digital" apoyo={`${reputacion.totalResenas} reseñas en Google`} />
         <Tarjeta>
           <View style={estilos.repFila}>
-            <Text style={estilos.repNota}>{reputacion.calificacion}</Text>
+            <Text style={estilos.repNota}>{formatoDecimal(reputacion.calificacion)}</Text>
             <View style={estilos.planTextos}>
               {/* Estrellas llenas según la calificación redondeada */}
               <Text style={estilos.estrellas}>
