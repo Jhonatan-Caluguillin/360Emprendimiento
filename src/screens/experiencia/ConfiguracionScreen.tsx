@@ -34,7 +34,7 @@ export function ConfiguracionScreen({ perfil, onChange, onDemo, onNext }: Props)
         <FormField label="Nombre de tu negocio" value={perfil.nombre} maxLength={60}
           autoCapitalize="words" placeholder="Ej. Panadería Luz"
           onChangeText={(nombre) => onChange({ ...perfil, nombre })} />
-        <Button label="Usar ejemplo de Coffee Book" variant="outline" onPress={onDemo}
+        <Button label="Usar ejemplo de Taza y Tinta" variant="outline" onPress={onDemo}
           accessibilityHint="Completa el formulario con datos ficticios de demostración" />
       </Surface>
       <AppText variant="subtitle" accessibilityRole="header">¿Qué tipo de negocio tienes?</AppText>

@@ -100,7 +100,7 @@ function obtenerTotalSueldos() {
 
 /**
  * Genera una respuesta simulada utilizando los datos
- * compartidos de Coffee Book.
+ * compartidos de Taza y Tinta.
  */
 export function responderPregunta(pregunta) {
   const texto = normalizarTexto(pregunta);

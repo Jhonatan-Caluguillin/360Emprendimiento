@@ -22,7 +22,7 @@ const redMasActiva = [...redes].sort((a, b) => b.interaccion - a.interaccion)[0]
 // Red con menos interacción: la que conviene mejorar o dejar de priorizar.
 const redMenosActiva = [...redes].sort((a, b) => a.interaccion - b.interaccion)[0];
 
-// Coffee Book dentro de la tabla de competencia y su rival con más seguidores.
+// Taza y Tinta dentro de la tabla de competencia y su rival con más seguidores.
 const nosotros = competencia.find((c) => c.esNuestro);
 const rivalMasGrande = competencia
   .filter((c) => !c.esNuestro)

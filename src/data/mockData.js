@@ -1,5 +1,5 @@
 // Datos de ejemplo compartidos de 360Emprendimiento.
-// Negocio ficticio: Coffee Book (cafetería-librería).
+// Negocio ficticio: Taza y Tinta (cafetería-librería).
 //
 // REGLAS:
 // 1. Los datos comunes (negocio, resumen, productos) NO se modifican sin avisar al integrador.
@@ -7,7 +7,7 @@
 // 3. Si necesitas un dato de otra área, usa el que ya existe aquí en lugar de inventar otro.
 
 export const negocio = {
-  nombre: 'Coffee Book',
+  nombre: 'Taza y Tinta',
   rubro: 'Cafetería y librería',
   ciudad: 'Quito',
   moneda: 'USD',
@@ -31,7 +31,7 @@ export const productos = [
   { id: 'p5', nombre: 'Libro de bolsillo', precio: 9.0, costo: 5.5, stock: 14, stockMinimo: 10 },
 ];
 
-// Equipo de Coffee Book: lo usan Recursos Humanos y Finanzas (pagos).
+// Equipo de Taza y Tinta: lo usan Recursos Humanos y Finanzas (pagos).
 export const empleados = [
   { id: 'e1', nombre: 'María Pérez', cargo: 'Barista', sueldo: 480 },
   { id: 'e2', nombre: 'Carlos Ruiz', cargo: 'Cajero', sueldo: 470 },
@@ -48,7 +48,7 @@ export const ventas = {
 
 export const posicionamiento = {
   // Luis: redes sociales, publicaciones, competencia...
-  // Todos los datos son simulados y describen a Coffee Book en el mes de `resumen.mes`.
+  // Todos los datos son simulados y describen a Taza y Tinta en el mes de `resumen.mes`.
 
   // Puntaje general de la marca (0 a 100) que calcula el Asesor 360 a partir
   // de redes, reputación y competencia. `variacion` se compara con el mes anterior.
@@ -60,7 +60,7 @@ export const posicionamiento = {
   // publicacionesMes: cuántas publicaciones se hicieron este mes
   redes: [
     { id: 'r1', red: 'Instagram', usuario: '@coffeebook.uio', seguidores: 3840, crecimiento: 9, interaccion: 4.8, publicacionesMes: 14 },
-    { id: 'r2', red: 'Facebook', usuario: 'Coffee Book Quito', seguidores: 2210, crecimiento: 2, interaccion: 1.6, publicacionesMes: 8 },
+    { id: 'r2', red: 'Facebook', usuario: 'Taza y Tinta Quito', seguidores: 2210, crecimiento: 2, interaccion: 1.6, publicacionesMes: 8 },
     { id: 'r3', red: 'TikTok', usuario: '@coffeebook', seguidores: 960, crecimiento: 21, interaccion: 7.2, publicacionesMes: 4 },
   ],
 
@@ -84,10 +84,10 @@ export const posicionamiento = {
     ],
   },
 
-  // Competidores cercanos para compararse. `esNuestro` marca a Coffee Book
+  // Competidores cercanos para compararse. `esNuestro` marca a Taza y Tinta
   // para resaltarlo en la tabla de comparación.
   competencia: [
-    { id: 'c0', nombre: 'Coffee Book', esNuestro: true, seguidores: 7010, calificacion: 4.6, precioCafe: 2.0, publicacionesSemana: 6 },
+    { id: 'c0', nombre: 'Taza y Tinta', esNuestro: true, seguidores: 7010, calificacion: 4.6, precioCafe: 2.0, publicacionesSemana: 6 },
     { id: 'c1', nombre: 'Café La Ronda', esNuestro: false, seguidores: 11300, calificacion: 4.4, precioCafe: 2.5, publicacionesSemana: 9 },
     { id: 'c2', nombre: 'Tostado Andino', esNuestro: false, seguidores: 5200, calificacion: 4.7, precioCafe: 2.25, publicacionesSemana: 3 },
   ],
@@ -109,7 +109,7 @@ export const posicionamiento = {
     { id: 'fidelizar', nombre: 'Fidelizar', descripcion: 'Que tus clientes vuelvan' },
   ],
 
-  // Formato y mejor horario por red según el historial de Coffee Book.
+  // Formato y mejor horario por red según el historial de Taza y Tinta.
   recomendacionesPorRed: {
     Instagram: { formato: 'Reel de 15 a 30 s', horario: 'Martes o jueves, 11:30' },
     Facebook: { formato: 'Foto con texto corto', horario: 'Sábado, 9:00' },
@@ -117,7 +117,7 @@ export const posicionamiento = {
   },
 
   // Hashtags base de la marca y por ciudad; el agente agrega los del producto.
-  hashtagsMarca: ['#CoffeeBook', '#CafeYLibros', '#QuitoCafe'],
+  hashtagsMarca: ['#TazaYTinta', '#CafeYLibros', '#QuitoCafe'],
 
   // ---- Campañas publicitarias (anuncios pagados) ----
   anuncios: {
@@ -371,7 +371,7 @@ export const asesor = {
       area: 'Finanzas',
       titulo: 'Protege parte de la ganancia',
       mensaje:
-        'Coffee Book obtuvo una ganancia de $16.470.',
+        'Taza y Tinta obtuvo una ganancia de $16.470.',
       recomendacion:
         'Separa una parte de la ganancia como fondo de emergencia.',
     },

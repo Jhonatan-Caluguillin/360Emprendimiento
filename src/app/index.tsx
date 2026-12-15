@@ -1,17 +1,50 @@
 import { useRouter } from 'expo-router';
 
+import { View } from 'react-native';
+
 import { AppText } from '@/components/atoms';
 import { AdvisorNote, KpiCard } from '@/components/molecules';
 import { ModuleMenu } from '@/components/organisms';
 import { ScreenContainer } from '@/components/templates';
-import { negocio, resumen } from '@/data/mockData';
+import { empleados, negocio, productos, resumen } from '@/data/mockData';
 import { colors } from '@/theme';
 
 // $48250 -> "$48.250" (formato de miles que usa el diseño)
 const dinero = (n: number) => `$${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 
+// Consejo del Asesor 360 calculado con los datos compartidos de las áreas
+// (Stock -> Asesor, Finanzas -> Asesor, Ventas -> Asesor).
+function calcularConsejo() {
+  const margen = Math.round((resumen.ganancia / resumen.ingresos) * 100);
+  const bajos = productos.filter((p) => p.stock < p.stockMinimo);
+  if (bajos.length > 0) {
+    const p = bajos[0];
+    return {
+      title: 'Alerta de stock',
+      message: `${p.nombre}: quedan ${p.stock} unidades y tu mínimo es ${p.stockMinimo}. Repón hoy para no perder ventas. Tu margen del mes es ${margen}%, así que reponer sale rentable.`,
+      bajos: bajos.length,
+      margen,
+    };
+  }
+  if (margen < 25) {
+    return {
+      title: 'Cuida tu margen',
+      message: `Tu margen es ${margen}%. Revisa tus gastos más altos en Finanzas antes de comprar más.`,
+      bajos: 0,
+      margen,
+    };
+  }
+  return {
+    title: 'Buen mes',
+    message: `Vas ${resumen.variacionVsMesAnterior}% por encima del mes anterior con un margen de ${margen}%. Es buen momento para publicar una promoción.`,
+    bajos: 0,
+    margen,
+  };
+}
+
 export default function Inicio() {
   const router = useRouter();
+  const consejo = calcularConsejo();
 
   return (
     <ScreenContainer>
@@ -25,6 +58,34 @@ export default function Inicio() {
         trend={`${resumen.variacionVsMesAnterior}% más que el mes anterior`}
         trendTone="success"
         accent={colors.success}
+      />
+
+      <View style={{ flexDirection: 'row', gap: 12 }}>
+        <KpiCard
+          label="Margen del mes"
+          value={`${consejo.margen}%`}
+          detail="de tus ingresos"
+          accent={colors.success}
+        />
+        <KpiCard
+          label="Stock bajo"
+          value={consejo.bajos}
+          detail={consejo.bajos > 0 ? 'Repón hoy' : 'Todo en orden'}
+          accent={colors.stock}
+        />
+        <KpiCard
+          label="Equipo"
+          value={empleados.length}
+          detail="personas activas"
+          accent={colors.rrhh}
+        />
+      </View>
+
+      <AdvisorNote
+        title={consejo.title}
+        message={consejo.message}
+        actionLabel="Hablar con el Asesor 360"
+        onAction={() => router.push('/asesor')}
       />
 
       <ModuleMenu
@@ -98,7 +159,6 @@ export default function Inicio() {
         ]}
       />
 
-      <AdvisorNote message="Aquí aparecerán los consejos y alertas del Asesor 360." />
     </ScreenContainer>
   );
 }

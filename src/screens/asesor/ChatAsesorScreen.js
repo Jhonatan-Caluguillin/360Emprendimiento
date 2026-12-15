@@ -141,7 +141,7 @@ export default function ChatAsesorScreen({ alVolver }) {
 
       <SectionHeading
         title="Escribe tu pregunta"
-        description="Las respuestas se generan con los datos simulados de Coffee Book"
+        description="Las respuestas se generan con los datos simulados de Taza y Tinta"
       />
 
       <Input

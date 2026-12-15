@@ -36,7 +36,7 @@ export default function ColaboradoresScreen({ onBack }) {
         </TouchableOpacity>
         <Text style={styles.title}>1. Colaboradores</Text>
         <Text style={styles.subtitle}>
-          Datos, roles y turnos de tu equipo en Coffee Book
+          Datos, roles y turnos de tu equipo en Taza y Tinta
         </Text>
       </View>
 
