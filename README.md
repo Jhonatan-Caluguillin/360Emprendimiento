@@ -37,6 +37,7 @@ Muchos emprendedores llevan sus ventas, redes sociales, equipo e inventario en h
 | 6 | Karen Alejandra García Barragán | **Finanzas y reportes** | ¿Cómo ve el emprendedor si gana o pierde dinero y qué reportes le ayudan a decidir? | [@KarenGarciaDev](https://github.com/KarenGarciaDev) |
 | 7 | Xavier Alejandro Andrade Coronado | **Asesor 360 (IA)** | ¿Qué consejos, alertas y oportunidades da el asesor usando la información de todas las áreas? | [@xaandrade](https://github.com/xaandrade) |
 | 8 | Petter Alejandro Rodríguez Proaño | **Experiencia del emprendedor** | ¿Cómo empieza a usar la app sin complicarse y cómo aprende a mejorar su negocio? | [@Petterouski](https://github.com/Petterouski) |
+| 9 | Steven Alexander Saragosin Robalino | Clientes y Fidelización | ¿Cómo ayuda la app a conocer a los clientes frecuentes, cobrar saldos pendientes y hacer que vuelvan a comprar? | @sssaragosin13 |
 
 ## Versión web
 
@@ -83,7 +84,8 @@ Con la terminal abierta:
 │       ├── stock/
 │       ├── finanzas/
 │       ├── asesor/
-│       └── experiencia/
+│       ├── experiencia/
+│       └── fidelizacion/
 └── README.md
 ```
 
