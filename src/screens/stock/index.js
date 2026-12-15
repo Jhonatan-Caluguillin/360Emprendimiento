@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import StockAlertasScreen from './StockAlertasScreen';
 import StockReposicionScreen from './StockReposicionScreen';
-import { PRODUCTOS_STOCK_INICIAL } from './stockData';
+import {
+    PRODUCTOS_STOCK_INICIAL,
+    calcularDiasCobertura,
+    evaluarEstadoStock,
+} from './stockData';
 
 export { default as StockAlertasScreen } from './StockAlertasScreen';
 export { default as StockReposicionScreen } from './StockReposicionScreen';
@@ -16,16 +20,12 @@ export default function StockModuloContainer({ initialScreen = 'alertas' }) {
       prev.map((item) => {
         if (item.id !== productId) return item;
         const nuevoStock = Math.max(0, item.stockActual + delta);
-        let nuevoEstado = item.estado;
-        if (nuevoStock <= item.stockMinimo * 0.75) {
-          nuevoEstado = 'critico';
-        } else if (nuevoStock <= item.stockMinimo) {
-          nuevoEstado = 'atencion';
-        } else if (nuevoStock >= item.stockMinimo * 2.5) {
-          nuevoEstado = 'sobrestock';
-        } else {
-          nuevoEstado = 'saludable';
-        }
+        const dias = calcularDiasCobertura(nuevoStock, item.ventaDiaria);
+        const nuevoEstado = evaluarEstadoStock(
+          nuevoStock,
+          item.stockMinimo,
+          dias
+        );
         return {
           ...item,
           stockActual: nuevoStock,

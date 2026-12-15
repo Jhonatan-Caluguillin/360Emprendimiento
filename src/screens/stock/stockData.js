@@ -1,5 +1,7 @@
+import { negocio, productos } from '../../data/mockData';
+
 export const STOCK_NEGOCIO = {
-  nombre: 'Coffee Book',
+  nombre: negocio.nombre,
   estadoConexion: 'Conectado',
   area: 'Stock',
   preguntaClave:
@@ -42,97 +44,117 @@ export const ALERTAS_ASESOR_360 = [
     id: 'alerta-1',
     tipo: 'Quiebre inminente',
     mensaje:
-      'El Café Molido Especial tiene 18 unidades y se venden ~6 al día: te queda para 3 días. Sugerencia: pedir 45 unidades hoy.',
+      'El Brownie tiene stock bajo frente a su mínimo: revisa la reposición hoy para no perder ventas.',
   },
   {
     id: 'alerta-2',
     tipo: 'Evitar sobrestock',
     mensaje:
-      'Pediste 80 Vasos Térmicos 16oz pero salen ~3 por día (26 días de cobertura). Pausa nuevas compras hasta bajar a 30 unidades.',
+      'Verifica los días de cobertura antes de pedir lotes grandes y evita inmovilizar capital.',
   },
   {
     id: 'alerta-3',
     tipo: 'Variación de costo',
     mensaje:
-      'Proveedor Andes Café subió el costo unitario un 8%. Revisa tu margen antes de reponer el lote semanal.',
+      'Compara costo unitario, tiempo de entrega y pedido mínimo entre proveedores antes de comprar.',
   },
 ];
 
-export const PRODUCTOS_STOCK_INICIAL = [
-  {
-    id: 'prod-1',
-    nombre: 'Café Molido Especial (500g)',
-    categoria: 'Insumo clave',
-    stockActual: 18,
-    stockMinimo: 25,
-    ventaDiaria: 6,
-    costoUnitario: 8.5,
+const DETALLE_OPERATIVO_POR_ID = {
+  p1: {
+    categoria: 'Bebida caliente',
+    ventaDiaria: 18,
     proveedorPrincipal: 'Andes Café',
     ultimoCambioPrecio: '+8%',
     mermasMes: 1,
-    estado: 'critico',
     proveedores: [
-      { nombre: 'Andes Café', costo: 8.5, entregaDias: 2, minimoPedido: 20 },
-      { nombre: 'Tostadora del Valle', costo: 8.9, entregaDias: 1, minimoPedido: 15 },
+      { nombre: 'Andes Café', costo: 0.6, entregaDias: 2, minimoPedido: 50 },
+      { nombre: 'Tostadora del Valle', costo: 0.65, entregaDias: 1, minimoPedido: 30 },
     ],
   },
-  {
-    id: 'prod-2',
-    nombre: 'Leche Entera Fresca (1L)',
-    categoria: 'Perecedero',
-    stockActual: 22,
-    stockMinimo: 18,
-    ventaDiaria: 7,
-    costoUnitario: 1.15,
+  p2: {
+    categoria: 'Bebida caliente',
+    ventaDiaria: 14,
     proveedorPrincipal: 'Lácteos Sierra',
     ultimoCambioPrecio: '0%',
-    mermasMes: 3,
-    estado: 'atencion',
+    mermasMes: 2,
     proveedores: [
-      { nombre: 'Lácteos Sierra', costo: 1.15, entregaDias: 1, minimoPedido: 24 },
-      { nombre: 'Distribuidora Norte', costo: 1.2, entregaDias: 1, minimoPedido: 12 },
+      { nombre: 'Lácteos Sierra', costo: 1.0, entregaDias: 1, minimoPedido: 40 },
+      { nombre: 'Distribuidora Norte', costo: 1.05, entregaDias: 1, minimoPedido: 25 },
     ],
   },
-  {
-    id: 'prod-3',
-    nombre: 'Vasos Térmicos 16oz (x50)',
-    categoria: 'Empaque',
-    stockActual: 78,
-    stockMinimo: 20,
-    ventaDiaria: 3,
-    costoUnitario: 4.4,
-    proveedorPrincipal: 'EcoEmpaque',
+  p3: {
+    categoria: 'Repostería',
+    ventaDiaria: 6,
+    proveedorPrincipal: 'Horno Artesanal',
+    ultimoCambioPrecio: '+4%',
+    mermasMes: 3,
+    proveedores: [
+      { nombre: 'Horno Artesanal', costo: 1.1, entregaDias: 1, minimoPedido: 20 },
+      { nombre: 'Dulces Quito', costo: 1.15, entregaDias: 2, minimoPedido: 15 },
+    ],
+  },
+  p4: {
+    categoria: 'Salado',
+    ventaDiaria: 5,
+    proveedorPrincipal: 'Deli Express',
+    ultimoCambioPrecio: '0%',
+    mermasMes: 1,
+    proveedores: [
+      { nombre: 'Deli Express', costo: 2.2, entregaDias: 1, minimoPedido: 15 },
+      { nombre: 'Cocina Central', costo: 2.3, entregaDias: 1, minimoPedido: 10 },
+    ],
+  },
+  p5: {
+    categoria: 'Librería',
+    ventaDiaria: 1,
+    proveedorPrincipal: 'Editorial Sur',
     ultimoCambioPrecio: '-3%',
     mermasMes: 0,
-    estado: 'sobrestock',
     proveedores: [
-      { nombre: 'EcoEmpaque', costo: 4.4, entregaDias: 3, minimoPedido: 20 },
-      { nombre: 'Insumos Rápidos', costo: 4.75, entregaDias: 2, minimoPedido: 10 },
+      { nombre: 'Editorial Sur', costo: 5.5, entregaDias: 4, minimoPedido: 10 },
+      { nombre: 'Libros Andinos', costo: 5.8, entregaDias: 3, minimoPedido: 5 },
     ],
   },
-  {
-    id: 'prod-4',
-    nombre: 'Jarabe de Caramelo (750ml)',
-    categoria: 'Complemento',
-    stockActual: 16,
-    stockMinimo: 8,
-    ventaDiaria: 2,
-    costoUnitario: 9.2,
-    proveedorPrincipal: 'Sabores Sur',
-    ultimoCambioPrecio: '+2%',
-    mermasMes: 0,
-    estado: 'saludable',
-    proveedores: [
-      { nombre: 'Sabores Sur', costo: 9.2, entregaDias: 4, minimoPedido: 6 },
-      { nombre: 'Andes Café', costo: 9.5, entregaDias: 2, minimoPedido: 5 },
-    ],
-  },
-];
+};
 
 export function calcularDiasCobertura(stockActual, ventaDiaria) {
   if (!ventaDiaria || ventaDiaria <= 0) return 30;
   return Number((stockActual / ventaDiaria).toFixed(1));
 }
+
+export function evaluarEstadoStock(stockActual, stockMinimo, diasCobertura) {
+  if (stockActual < stockMinimo || diasCobertura <= 3) return 'critico';
+  if (diasCobertura <= 6) return 'atencion';
+  if (diasCobertura >= 15) return 'sobrestock';
+  return 'saludable';
+}
+
+export const PRODUCTOS_STOCK_INICIAL = productos.map((prod) => {
+  const extra = DETALLE_OPERATIVO_POR_ID[prod.id] || {
+    categoria: 'General',
+    ventaDiaria: 2,
+    proveedorPrincipal: 'Proveedor General',
+    ultimoCambioPrecio: '0%',
+    mermasMes: 0,
+    proveedores: [
+      { nombre: 'Proveedor General', costo: prod.costo, entregaDias: 2, minimoPedido: 10 },
+    ],
+  };
+
+  const dias = calcularDiasCobertura(prod.stock, extra.ventaDiaria);
+
+  return {
+    id: prod.id,
+    nombre: prod.nombre,
+    stockActual: prod.stock,
+    stockMinimo: prod.stockMinimo,
+    costoUnitario: prod.costo,
+    precioVenta: prod.precio,
+    ...extra,
+    estado: evaluarEstadoStock(prod.stock, prod.stockMinimo, dias),
+  };
+});
 
 export function calcularSugerenciaCompra(producto, diasObjetivo = 10) {
   const consumoObjetivo = Math.ceil(producto.ventaDiaria * diasObjetivo);

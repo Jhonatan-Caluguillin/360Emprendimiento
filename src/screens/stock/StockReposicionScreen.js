@@ -7,7 +7,9 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import { colors, fontSize, radius, spacing } from '../../theme';
 import {
+    STOCK_NEGOCIO,
     calcularDiasCobertura,
     calcularSugerenciaCompra,
 } from './stockData';
@@ -76,7 +78,9 @@ export default function StockReposicionScreen({
       <View style={styles.headerCard}>
         <View style={styles.headerRow}>
           <View style={styles.headerText}>
-            <Text style={styles.kicker}>MÓDULO STOCK · REPOSICIÓN Y COSTOS</Text>
+            <Text style={styles.kicker}>
+              {STOCK_NEGOCIO.nombre.toUpperCase()} · {STOCK_NEGOCIO.area.toUpperCase()}
+            </Text>
             <Text style={styles.title}>Compra justa y proveedores</Text>
             <Text style={styles.subtitle}>
               Calcula cuánto pedir según rotación real para evitar sobrestock y
@@ -208,7 +212,7 @@ export default function StockReposicionScreen({
             onChangeText={setCantidadTexto}
             keyboardType="numeric"
             placeholder="Cantidad"
-            placeholderTextColor="#6B7280"
+            placeholderTextColor={colors.textMuted}
             style={styles.qtyInput}
           />
           <Pressable style={styles.applyBtn} onPress={aplicarMovimiento}>
@@ -227,27 +231,27 @@ export default function StockReposicionScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.background,
   },
   content: {
-    padding: 16,
+    padding: spacing.md,
     gap: 14,
-    paddingBottom: 28,
+    paddingBottom: spacing.lg,
   },
   emptyWrap: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
+    padding: spacing.lg,
   },
   emptyText: {
-    fontSize: 14,
-    color: '#64748B',
+    fontSize: fontSize.body,
+    color: colors.textMuted,
   },
   headerCard: {
-    backgroundColor: '#1E293B',
-    borderRadius: 16,
-    padding: 16,
+    backgroundColor: colors.navy,
+    borderRadius: radius.lg,
+    padding: spacing.md,
   },
   headerRow: {
     flexDirection: 'row',
@@ -259,183 +263,189 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   kicker: {
-    color: '#FDBA74',
-    fontSize: 11,
+    color: colors.stock,
+    fontSize: fontSize.small,
     fontWeight: '700',
-    marginBottom: 4,
+    marginBottom: spacing.xs,
   },
   title: {
-    color: '#FFFFFF',
-    fontSize: 20,
+    color: colors.card,
+    fontSize: fontSize.title,
     fontWeight: '800',
-    marginBottom: 4,
+    marginBottom: spacing.xs,
   },
   subtitle: {
-    color: '#CBD5E1',
-    fontSize: 13,
-    lineHeight: 18,
+    color: colors.card,
+    fontSize: fontSize.body,
+    lineHeight: 19,
+    opacity: 0.9,
   },
   backBtn: {
-    backgroundColor: '#EA580C',
+    backgroundColor: colors.stock,
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 10,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.sm,
   },
   backBtnText: {
-    color: '#FFFFFF',
+    color: colors.card,
     fontWeight: '700',
-    fontSize: 12,
+    fontSize: fontSize.small,
   },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     gap: 10,
   },
   cardTitle: {
-    fontSize: 15,
+    fontSize: fontSize.subtitle,
     fontWeight: '800',
-    color: '#0F172A',
+    color: colors.text,
   },
   chipsRow: {
-    gap: 8,
+    gap: spacing.sm,
     paddingVertical: 2,
   },
   chip: {
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 999,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.background,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   chipActive: {
-    backgroundColor: '#EA580C',
+    backgroundColor: colors.stock,
+    borderColor: colors.stock,
   },
   chipText: {
-    fontSize: 12,
+    fontSize: fontSize.small,
     fontWeight: '600',
-    color: '#334155',
+    color: colors.text,
   },
   chipTextActive: {
-    color: '#FFFFFF',
+    color: colors.card,
   },
   summaryBox: {
-    backgroundColor: '#F8FAFC',
-    borderRadius: 10,
+    backgroundColor: colors.background,
+    borderRadius: radius.sm,
     padding: 10,
     gap: 3,
   },
   prodName: {
-    fontSize: 14,
+    fontSize: fontSize.body,
     fontWeight: '700',
-    color: '#0F172A',
+    color: colors.text,
   },
   prodSub: {
-    fontSize: 12,
-    color: '#475569',
+    fontSize: fontSize.small,
+    color: colors.textMuted,
     lineHeight: 17,
   },
   helperText: {
-    fontSize: 13,
-    color: '#475569',
+    fontSize: fontSize.body,
+    color: colors.textMuted,
     fontWeight: '600',
   },
   daysRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: spacing.sm,
   },
   dayBtn: {
     flex: 1,
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.sm,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: colors.border,
     alignItems: 'center',
+    backgroundColor: colors.card,
   },
   dayBtnActive: {
-    backgroundColor: '#EA580C',
-    borderColor: '#EA580C',
+    backgroundColor: colors.stock,
+    borderColor: colors.stock,
   },
   dayBtnText: {
-    fontSize: 12,
+    fontSize: fontSize.small,
     fontWeight: '700',
-    color: '#334155',
+    color: colors.text,
   },
   dayBtnTextActive: {
-    color: '#FFFFFF',
+    color: colors.card,
   },
   suggestionHighlight: {
-    backgroundColor: '#FFF7ED',
-    borderRadius: 12,
+    backgroundColor: colors.background,
+    borderRadius: radius.md,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: colors.stock,
     gap: 2,
   },
   suggestionLabel: {
-    fontSize: 11,
+    fontSize: fontSize.small,
     fontWeight: '700',
-    color: '#9A3412',
+    color: colors.stock,
   },
   suggestionValue: {
-    fontSize: 20,
+    fontSize: fontSize.title,
     fontWeight: '800',
-    color: '#EA580C',
+    color: colors.stock,
   },
   suggestionReason: {
-    fontSize: 12,
-    color: '#334155',
+    fontSize: fontSize.small,
+    color: colors.text,
     lineHeight: 17,
   },
   providerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: spacing.sm,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: colors.border,
   },
   providerName: {
-    fontSize: 13,
+    fontSize: fontSize.body,
     fontWeight: '700',
-    color: '#0F172A',
+    color: colors.text,
   },
   providerMeta: {
-    fontSize: 12,
-    color: '#64748B',
+    fontSize: fontSize.small,
+    color: colors.textMuted,
     marginTop: 2,
   },
   providerCost: {
-    fontSize: 14,
+    fontSize: fontSize.body,
     fontWeight: '800',
-    color: '#0F172A',
+    color: colors.text,
   },
   typeRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: spacing.sm,
   },
   typeBtn: {
     flex: 1,
-    paddingVertical: 8,
+    paddingVertical: spacing.sm,
     paddingHorizontal: 6,
-    borderRadius: 8,
+    borderRadius: radius.sm,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: colors.border,
     alignItems: 'center',
+    backgroundColor: colors.card,
   },
   typeBtnActive: {
-    backgroundColor: '#0F172A',
-    borderColor: '#0F172A',
+    backgroundColor: colors.navy,
+    borderColor: colors.navy,
   },
   typeBtnText: {
-    fontSize: 11,
+    fontSize: fontSize.small,
     fontWeight: '700',
-    color: '#334155',
+    color: colors.text,
     textAlign: 'center',
   },
   typeBtnTextActive: {
-    color: '#FFFFFF',
+    color: colors.card,
   },
   inputRow: {
     flexDirection: 'row',
@@ -445,31 +455,31 @@ const styles = StyleSheet.create({
   qtyInput: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
-    borderRadius: 10,
+    borderColor: colors.border,
+    borderRadius: radius.sm,
     paddingHorizontal: 12,
     paddingVertical: 9,
-    fontSize: 14,
-    color: '#0F172A',
-    backgroundColor: '#F8FAFC',
+    fontSize: fontSize.body,
+    color: colors.text,
+    backgroundColor: colors.background,
   },
   applyBtn: {
-    backgroundColor: '#EA580C',
-    paddingHorizontal: 16,
+    backgroundColor: colors.stock,
+    paddingHorizontal: spacing.md,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: radius.sm,
   },
   applyBtnText: {
-    color: '#FFFFFF',
+    color: colors.card,
     fontWeight: '700',
-    fontSize: 13,
+    fontSize: fontSize.body,
   },
   feedbackText: {
-    fontSize: 12,
+    fontSize: fontSize.small,
     fontWeight: '600',
-    color: '#166534',
+    color: colors.success,
     backgroundColor: '#DCFCE7',
     padding: 10,
-    borderRadius: 8,
+    borderRadius: radius.sm,
   },
 });
