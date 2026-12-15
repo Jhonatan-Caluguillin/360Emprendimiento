@@ -329,5 +329,6 @@ export const asesor = {
 };
 
 export const experiencia = {
-  // Petter: onboarding, tutoriales, ayuda...
+  // Perfil ficticio para probar el onboarding; no modifica los datos del negocio compartido.
+  perfilDemo: /** @type {const} */ ({ nombre: negocio.nombre, rubro: 'alimentos', gestion: 'cuaderno' }),
 };
