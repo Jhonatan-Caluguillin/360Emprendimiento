@@ -47,6 +47,46 @@ export default function Inicio() {
             accent: colors.posicionamiento,
             onPress: () => router.push('/posicionamiento'),
           },
+          {
+            id: 'rrhh',
+            title: 'Recursos Humanos',
+            description: 'Tu equipo, horarios y nómina',
+            icon: { ios: 'person.2', android: 'groups' },
+            accent: colors.rrhh,
+            onPress: () => router.push('/rrhh'),
+          },
+          {
+            id: 'stock',
+            title: 'Stock',
+            description: 'Alertas y reposición de productos',
+            icon: { ios: 'shippingbox', android: 'inventory_2' },
+            accent: colors.stock,
+            onPress: () => router.push('/stock'),
+          },
+          {
+            id: 'finanzas',
+            title: 'Finanzas',
+            description: 'Gastos, reportes y calculadoras',
+            icon: { ios: 'banknote', android: 'payments' },
+            accent: colors.finanzas,
+            onPress: () => router.push('/finanzas'),
+          },
+          {
+            id: 'asesor',
+            title: 'Asesor 360',
+            description: 'Consejos con los datos de todo tu negocio',
+            icon: { ios: 'sparkles', android: 'auto_awesome' },
+            accent: colors.asesor,
+            onPress: () => router.push('/asesor'),
+          },
+          {
+            id: 'experiencia',
+            title: 'Experiencia',
+            description: 'Empieza y aprende a mejorar tu negocio',
+            icon: { ios: 'star', android: 'star' },
+            accent: colors.experiencia,
+            onPress: () => router.push('/experiencia'),
+          },
         ]}
       />
 
