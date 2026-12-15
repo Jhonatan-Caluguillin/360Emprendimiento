@@ -78,22 +78,22 @@ export default function DetalleClienteFidelizacionScreen({
 
         <View style={styles.botones}>
           <Button
-            title="Sumar +10 puntos"
+            label="Sumar +10 puntos"
             onPress={() => guardarCambios(puntos + 10, saldo)}
           />
           {puntos >= 60 && (
             <Button
-              title="Canjear beneficio (60 pts)"
+              label="Canjear beneficio (60 pts)"
               onPress={canjearBeneficio}
             />
           )}
           {saldo > 0 && (
             <Button
-              title="Marcar saldo como pagado"
+              label="Marcar saldo como pagado"
               onPress={marcarSaldoPagado}
             />
           )}
-          {onVolver && <Button title="Volver a la lista" onPress={onVolver} />}
+          {onVolver && <Button label="Volver a la lista" onPress={onVolver} />}
         </View>
       </Surface>
 

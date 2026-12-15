@@ -180,12 +180,12 @@ export default function ClientesFidelizacionScreen({ onSelectCliente }) {
 
               <View style={styles.accionesRow}>
                 <Button
-                  title="+1 Visita"
+                  label="+1 Visita"
                   onPress={() => registrarVisitaRapida(item.id)}
                 />
                 {onSelectCliente && (
                   <Button
-                    title="Ver detalle"
+                    label="Ver detalle"
                     onPress={() =>
                       onSelectCliente({ ...item, nombreFavorito })
                     }

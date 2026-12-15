@@ -87,6 +87,14 @@ export default function Inicio() {
             accent: colors.experiencia,
             onPress: () => router.push('/experiencia'),
           },
+          {
+            id: 'fidelizacion',
+            title: 'Cartera y fidelización',
+            description: 'Clientes frecuentes, saldos y puntos',
+            icon: { ios: 'heart', android: 'favorite' },
+            accent: colors.success,
+            onPress: () => router.push('/fidelizacion'),
+          },
         ]}
       />
 
