@@ -1,5 +1,5 @@
 // Datos de ejemplo SOLO para el módulo de Ventas (360Emprendimiento).
-// Negocio ficticio: Coffee Book (cafetería-librería en Quito).
+// Negocio ficticio: Taza y Tinta (cafetería-librería en Quito).
 // Este archivo NO reemplaza mockData.js; lo complementa para la demo de Ventas.
 // Regla: no duplicar datos compartidos; si un dato existe en mockData.js, se reutiliza.
 // Convención: se mantiene en .js igual que mockData.js (allowJs activo en Expo).

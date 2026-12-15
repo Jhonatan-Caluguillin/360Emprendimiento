@@ -386,7 +386,7 @@ const estilos = StyleSheet.create({
     fontWeight: '700',
     color: colors.textMuted,
   },
-  // Fila de Coffee Book resaltada con el color del módulo.
+  // Fila de Taza y Tinta resaltada con el color del módulo.
   compNuestro: {
     backgroundColor: conAlfa(COLOR_MODULO, '14'),
   },

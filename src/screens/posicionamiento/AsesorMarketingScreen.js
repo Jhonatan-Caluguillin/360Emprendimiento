@@ -1,7 +1,7 @@
 // Pantalla 2 de Posicionamiento: chat con el Asesor 360 en modo "agente de marketing senior".
 //
 // El emprendedor escribe una pregunta (o toca una sugerencia) y el asesor responde
-// con recomendaciones basadas en los datos de Coffee Book que hay en `mockData.js`.
+// con recomendaciones basadas en los datos de Taza y Tinta que hay en `mockData.js`.
 // Las respuestas son simuladas (ver `respuestasMarketing.js`) hasta que exista el
 // servicio de IA del área Asesor 360.
 

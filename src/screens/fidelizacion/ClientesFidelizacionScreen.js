@@ -110,13 +110,13 @@ export default function ClientesFidelizacionScreen({ onSelectCliente }) {
             ? ` y tiene $${Number(inactivos[0].saldoPendiente).toFixed(2)} pendientes`
             : ""
         }. Invítalo con su favorito: ${obtenerNombreProducto(inactivos[0].productoFavoritoId)}.`
-      : `En ${resumen?.mes || "el mes"}, tus clientes frecuentes de ${negocio?.nombre || "Coffee Book"} están activos. Sigue sumando puntos para impulsar la recompra.`;
+      : `En ${resumen?.mes || "el mes"}, tus clientes frecuentes de ${negocio?.nombre || "Taza y Tinta"} están activos. Sigue sumando puntos para impulsar la recompra.`;
 
   return (
     <ScreenContainer>
       <SectionHeading
         title="Clientes y Fidelización"
-        subtitle={`${negocio?.nombre || "Coffee Book"} · ${resumen?.mes || "Diciembre"}`}
+        subtitle={`${negocio?.nombre || "Taza y Tinta"} · ${resumen?.mes || "Diciembre"}`}
       />
 
       <View style={styles.kpiRow}>
